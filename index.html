@@ -618,29 +618,36 @@ function parseMealRow(r){
     m:String(r.DDISH_NM||'').replace(/<br\s*\/?>/gi,' / ').replace(/[ \t]+/g,' ').trim(),
     k:isNaN(cal)?0:cal,c:g('탄수화물'),p:g('단백질'),f:g('지방')};
 }
+const d8=d=>ymd(d).replace(/-/g,'');
+async function mealWindow(s,f,t){
+  const u='https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex=1&pSize=100'
+    +'&ATPT_OFCDC_SC_CODE='+encodeURIComponent(s.atpt)+'&SD_SCHUL_CODE='+encodeURIComponent(s.code)
+    +'&MLSV_FROM_YMD='+f+'&MLSV_TO_YMD='+t;
+  const res=await fetch(u,{cache:'no-store'});
+  if(!res.ok)throw new Error('http '+res.status);
+  const j=await res.json();
+  const info=j.mealServiceDietInfo;
+  if(!info||!info[1])return{rows:[],total:0};
+  return{rows:info[1].row||[],total:+(info[0].head[0].list_total_count||0)};
+}
 async function fetchMeals(s){
-  const from=ymd(new Date(Date.now()-14*864e5)).replace(/-/g,'');
-  const to=ymd(new Date(Date.now()+28*864e5)).replace(/-/g,'');
-  const out={};let total=0,got=0;
-  // 나이스 급식 API는 한 번에 몇 줄씩만 돌려줘서 pIndex를 넘겨 가며 받아요
-  for(let page=1;page<=24;page++){
-    const u='https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex='+page+'&pSize=100'
-      +'&ATPT_OFCDC_SC_CODE='+encodeURIComponent(s.atpt)+'&SD_SCHUL_CODE='+encodeURIComponent(s.code)
-      +'&MLSV_FROM_YMD='+from+'&MLSV_TO_YMD='+to;
-    const res=await fetch(u,{cache:'no-store'});
-    if(!res.ok)throw new Error('http '+res.status);
-    const j=await res.json();
-    const info=j.mealServiceDietInfo;
-    if(!info||!info[1])break;
-    if(!total)total=+(info[0].head[0].list_total_count||0);
-    const rows=info[1].row||[];
-    if(!rows.length)break;
-    rows.forEach(r=>{const m=parseMealRow(r);if(!m.d)return;
-      const had=out[m.d];
-      // 하루에 급식이 둘이면 중식을 먼저 보여 줘요
-      if(!had||(m.mealCode==='2'&&had.mealCode!=='2'))out[m.d]=m});
-    got+=rows.length;
-    if(got>=total)break;
+  const from=new Date(Date.now()-14*864e5),to=new Date(Date.now()+28*864e5);
+  const out={};
+  const add=r=>{const m=parseMealRow(r);if(!m.d)return;const had=out[m.d];
+    // 하루에 급식이 둘이면 중식을 먼저 보여 줘요
+    if(!had||(m.mealCode==='2'&&had.mealCode!=='2'))out[m.d]=m};
+  // 나이스 급식 API는 인증키 없이 부르면 한 번에 다섯 줄까지만 돌려줘서,
+  // 일주일씩 끊어 부르고 다 못 받은 구간은 반으로 나눠 다시 부릅니다.
+  const walk=async(a,b,depth)=>{
+    const r=await mealWindow(s,d8(a),d8(b));
+    if(!r.rows.length)return;
+    if(r.rows.length>=r.total||depth>=3||d8(a)===d8(b)){r.rows.forEach(add);return}
+    const mid=new Date(a.getTime()+Math.floor((b-a)/864e5/2)*864e5);
+    await walk(a,mid,depth+1);
+    await walk(new Date(mid.getTime()+864e5),b,depth+1);
+  };
+  for(let a=new Date(from);a<=to;a=new Date(a.getTime()+7*864e5)){
+    await walk(a,new Date(Math.min(a.getTime()+6*864e5,to.getTime())),0);
   }
   return out;
 }
@@ -682,29 +689,36 @@ function renderMeals(){
   $('#mealList').innerHTML=(up.length?up.map(card).join(''):'<p class="mut" style="margin-top:14px">오늘과 다가오는 급식 정보가 아직 없어요. 방학이거나 학교가 아직 올리지 않았을 수 있어요.</p>')
     +(past.length?`<details style="margin-top:10px"><summary class="mut" style="cursor:pointer;min-height:44px;display:flex;align-items:center">지난 급식 ${past.length}일</summary>${past.map(card).join('')}</details>`:'');
 }
+async function schoolQuery(q){
+  const u='https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=100&SCHUL_NM='+encodeURIComponent(q);
+  const res=await fetch(u,{cache:'no-store'});
+  if(!res.ok)throw new Error('http '+res.status);
+  const j=await res.json();
+  const info=j.schoolInfo;
+  if(!info||!info[1])return{rows:[],total:0};
+  return{rows:info[1].row||[],total:+(info[0].head[0].list_total_count||0)};
+}
 async function searchSchools(q,out){
   if(!q){out.innerHTML='<p class="mut" style="margin-top:8px">학교 이름을 넣어 주세요. (예: 덕풍중)</p>';return}
   out.innerHTML='<p class="mut" style="margin-top:8px">학교를 찾는 중…</p>';
   try{
-    const rows=[];let total=0;
-    // 나이스 학교 검색도 한 번에 몇 곳씩만 돌려줘서 pIndex를 넘겨 가며 받아요
-    for(let page=1;page<=4;page++){
-      const u='https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex='+page+'&pSize=100&SCHUL_NM='+encodeURIComponent(q);
-      const res=await fetch(u,{cache:'no-store'});
-      if(!res.ok)throw new Error('http '+res.status);
-      const j=await res.json();
-      const info=j.schoolInfo;
-      if(!info||!info[1])break;
-      if(!total)total=+(info[0].head[0].list_total_count||0);
-      const rs=info[1].row||[];
-      if(!rs.length)break;
-      rs.forEach(r=>rows.push(r));
-      if(rows.length>=total)break;
+    // 인증키 없이 부르면 한 번에 다섯 곳까지만 나와서,
+    // 여러 단어로 찾았을 때는 단어별로도 찾아 합칩니다. (예: 하남 덕풍중 → 덕풍중)
+    const toks=q.split(/\s+/).filter(Boolean);
+    const terms=[q];
+    if(toks.length>1)toks.forEach(w=>{if(!terms.includes(w))terms.push(w)});
+    const seen=new Map();let total=0;
+    for(const term of terms.slice(0,4)){
+      const r=await schoolQuery(term);
+      total=Math.max(total,r.total);
+      r.rows.forEach(x=>{const k=x.ATPT_OFCDC_SC_CODE+'|'+x.SD_SCHUL_CODE;if(!seen.has(k))seen.set(k,x)});
+      if(total&&seen.size>=Math.min(total,5))break;
     }
+    const rows=[...seen.values()];
     out._rows=rows;
     out.innerHTML=rows.length?rows.map((r,i)=>`<button class="schHit" data-sch="${i}"><span style="flex:1;min-width:0"><b>${esc(r.SCHUL_NM)}</b><span class="s">${esc([r.SCHUL_KND_SC_NM,r.ATPT_OFCDC_SC_NM,r.ORG_RDNMA].filter(Boolean).join(' · '))}</span></span><span class="go">선택</span></button>`).join('')
-      +(total>rows.length?`<p class="mut" style="margin:8px 0 0">‘${esc(q)}’로 찾은 학교가 ${total}곳이에요. 위에 없으면 이름을 더 자세히 넣어 보세요.</p>`:'')
-      :'<p class="mut" style="margin-top:8px">‘'+esc(q)+'’로 찾은 학교가 없어요. 이름을 줄여서 다시 찾아보세요. (예: 덕풍중)</p>';
+      +(total>rows.length?`<p class="mut" style="margin:8px 0 0">‘${esc(q)}’로 찾은 학교가 ${total}곳이에요. 목록에 없으면 이름을 더 자세히 넣어 보세요. (예: 덕풍중)</p>`:'')
+      :'<p class="mut" style="margin-top:8px">‘'+esc(q)+'’로 찾은 학교가 없어요. 이름을 줄이거나 더 자세히 넣어 보세요. (예: 하남 덕풍중 → 덕풍중)</p>';
   }catch(e){
     out.innerHTML='<p class="mut" style="margin-top:8px">학교를 검색하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</p>';
   }
