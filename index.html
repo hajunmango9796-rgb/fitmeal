@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Fitmeal — 식단 트래커</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+
+  :root{
+    --bg:#F1F0EA;
+    --panel:#FFFFFF;
+    --panel2:#F7F6F0;
+    --line:#E2E0D4;
+    --line2:#EDEBE2;
+    --ink:#14161A;
+    --ink2:#5C6169;
+    --ink3:#969BA3;
+    --lime:#C6EE2E;
+    --lime-ink:#5B7600;
+    --lime-soft:rgba(150,190,0,.10);
+    --amber:#C98500;
+    --amber-soft:rgba(201,133,0,.10);
+    --coral:#D1462A;
+    --coral-soft:rgba(209,70,42,.10);
+    --on-lime:#14161A;
+    --shadow:0 1px 0 rgba(20,22,26,.03), 0 22px 40px -30px rgba(20,22,26,.5);
+    --f-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+    --f-disp:'Barlow Condensed','Pretendard',sans-serif;
+    --f-num:'JetBrains Mono',ui-monospace,'SFMono-Regular',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0A0B0E;
+      --panel:#13151A;
+      --panel2:#191C22;
+      --line:#262A32;
+      --line2:#1F232A;
+      --ink:#EDEEE7;
+      --ink2:#98A0AA;
+      --ink3:#5F6672;
+      --lime:#D8FF3E;
+      --lime-ink:#D8FF3E;
+      --lime-soft:rgba(216,255,62,.12);
+      --amber:#FFC24B;
+      --amber-soft:rgba(255,194,75,.12);
+      --coral:#FF8266;
+      --coral-soft:rgba(255,130,102,.12);
+      --on-lime:#0A0B0E;
+      --shadow:0 1px 0 rgba(255,255,255,.025), 0 30px 50px -34px #000;
+    }
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--f-body);
+    font-size:15px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    overflow-x:hidden;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  input{font-family:inherit;font-size:16px;color:var(--ink)}
+  h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}
+
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  header.top{
+    padding-top:max(14px,env(safe-area-inset-top));
+    padding-bottom:14px;
+  }
+  .top-in{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .brand{
+    font-family:var(--f-disp);
+    font-weight:700;
+    font-size:30px;
+    line-height:.85;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    display:flex;align-items:baseline;gap:7px;
+  }
+  .brand i{
+    font-style:normal;font-family:var(--f-num);font-size:9px;font-weight:700;
+    letter-spacing:.08em;color:var(--bg);background:var(--ink);
+    padding:2px 4px;border-radius:2px;transform:translateY(-4px);
+  }
+  .top-meta{text-align:right;line-height:1.25}
+  .top-date{font-family:var(--f-num);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink2)}
+  .top-tag{display:block;font-family:var(--f-disp);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+
+  .panels{display:grid;gap:13px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:15px 17px 17px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:4px;
+    background:linear-gradient(90deg,var(--lime) 0%,var(--lime) 42%,transparent 42%);
+    opacity:.9;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--line2) 1px,transparent 1px);
+    background-size:100% 22px;
+    opacity:.5;mask-image:linear-gradient(180deg,transparent 0%,#000 55%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%,transparent 100%);
+  }
+  .hero > *{position:relative;z-index:1}
+  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+  .eyebrow{font-family:var(--f-disp);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+  .pill{
+    font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.04em;
+    padding:3px 7px;border-radius:99px;border:1px solid var(--line);
+    color:var(--ink2);white-space:nowrap;
+  }
+  .pill.ch{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+  .hero-fig{display:flex;align-items:baseline;gap:7px;margin:2px 0 0}
+  .big{
+    font-family:var(--f-num);font-weight:600;font-size:clamp(48px,15vw,60px);
+    line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+    transition:color .25s;
+  }
+  .unit{font-family:var(--f-disp);font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+  .hero.over .big{color:var(--coral)}
+  .hero-sub{margin-top:5px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .hero-sub b{color:var(--ink);font-weight:600}
+
+  .gauge{display:flex;align-items:flex-end;gap:2px;height:30px;margin:14px 0 6px}
+  .gauge i{flex:1 1 0;min-width:0;height:52%;background:var(--line);border-radius:1px;transition:background .28s,height .28s}
+  .gauge i:nth-child(4n+1){height:100%}
+  .gauge i.on{background:var(--lime)}
+  .gauge.over i.on{background:var(--coral)}
+  .gauge-cap{display:flex;justify-content:space-between;font-family:var(--f-num);font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+
+  /* ---------- panel base ---------- */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:15px 17px;
+    box-shadow:var(--shadow);
+  }
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .sec-head h2{font-size:15px;font-weight:700;letter-spacing:-.02em}
+  .sec-head .mono{font-family:var(--f-disp);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+
+  /* ---------- macros ---------- */
+  .mrow{margin-bottom:13px}
+  .mrow:last-child{margin-bottom:0}
+  .mrow-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .mlabel{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .mlabel em{font-style:normal;width:6px;height:6px;border-radius:50%;display:inline-block}
+  .mval{font-family:var(--f-num);font-size:12px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .mval b{color:var(--ink);font-weight:700}
+  .bar{height:7px;border-radius:2px;background:var(--line2);overflow:hidden}
+  .bar span{display:block;height:100%;width:0;border-radius:2px;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+  .bar.c span{background:var(--amber)}
+  .bar.p span{background:var(--lime)}
+  .bar.f span{background:var(--coral)}
+  .dot-c{background:var(--amber)} .dot-p{background:var(--lime)} .dot-f{background:var(--coral)}
+
+  /* ---------- meals ---------- */
+  .meal{margin-bottom:16px}
+  .meal:last-child{margin-bottom:0}
+  .meal-head{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .mnum{font-family:var(--f-num);font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
+  .meal-head h3{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .mkcal{margin-left:auto;font-family:var(--f-num);font-size:11.5px;font-weight:600;color:var(--ink2)}
+  .mkcal i{font-style:normal;font-size:9.5px;color:var(--ink3);margin-left:2px}
+  .mcount{font-family:var(--f-disp);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--ink3);padding-left:7px;border-left:1px solid var(--line)}
+
+  .item{
+    display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;
+    align-items:center;gap:9px;padding:10px 0;
+    border-bottom:1px solid var(--line2);
+    cursor:pointer;transition:opacity .2s;
+  }
+  .item:last-of-type{border-bottom:0}
+  .item:active{opacity:.6}
+  .tick{
+    width:22px;height:22px;border-radius:50%;
+    border:1.5px solid var(--ink3);
+    display:grid;place-items:center;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .tick svg{width:12px;height:12px;stroke:var(--on-lime);stroke-width:2.6;fill:none;opacity:0;transition:opacity .18s}
+  .item.done .tick{background:var(--lime);border-color:var(--lime);transform:scale(.96)}
+  .item.done .tick svg{opacity:1}
+  .itxt{min-width:0;display:block}
+  .iname{display:block;font-size:13.5px;font-weight:500;line-height:1.35;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .item.done .iname{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
+  .imac{display:flex;gap:7px;margin-top:2px}
+  .imac b{font-family:var(--f-num);font-size:9.5px;font-weight:700;letter-spacing:.02em}
+  .imac .c{color:var(--amber)} .imac .p{color:var(--lime-ink)} .imac .f{color:var(--coral)}
+  .ikal{font-family:var(--f-num);font-size:12.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .item.done .ikal{color:var(--ink3)}
+  .del{
+    width:18px;height:22px;font-size:11px;line-height:1;color:var(--ink3);
+    opacity:.55;display:grid;place-items:center;
+  }
+  .del:active{opacity:1;color:var(--coral)}
+
+  .empty-row{font-size:12.5px;color:var(--ink3);padding:12px 0 4px}
+
+  .addbtn{
+    display:inline-flex;align-items:center;gap:4px;
+    margin-top:8px;font-size:12px;font-weight:600;color:var(--lime-ink);
+    letter-spacing:-.01em;
+  }
+  .addbtn:active{opacity:.6}
+  .addform{
+    margin-top:9px;padding:11px;border-radius:11px;
+    background:var(--panel2);border:1px solid var(--line);
+    display:grid;gap:8px;
+  }
+  .addform[hidden]{display:none}
+  .addform input{
+    width:100%;padding:9px 10px;border-radius:8px;
+    border:1px solid var(--line);background:var(--panel);outline:none;
+    font-size:15px;font-weight:500;
+  }
+  .addform input:focus{border-color:var(--lime)}
+  .addform .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .addform .nums input{font-family:var(--f-num);font-size:14px;text-align:center;padding:8px 4px}
+  .addform .acts{display:flex;gap:8px}
+  .btn-s{
+    flex:1;padding:9px;border-radius:8px;font-size:12.5px;font-weight:700;
+    background:var(--ink);color:var(--bg);letter-spacing:-.01em;
+  }
+  .btn-s.ghost{flex:0 0 74px;background:transparent;color:var(--ink2);border:1px solid var(--line)}
+  .btn-s:active{transform:scale(.98)}
+
+  /* ---------- challenge card ---------- */
+  #challenge{padding:0;overflow:hidden;background:var(--panel2)}
+  .ch-top{
+    padding:15px 17px 13px;
+    background:
+      radial-gradient(120% 90% at 100% 0%,var(--lime-soft) 0%,transparent 62%),
+      var(--panel);
+    border-bottom:1px solid var(--line);
+  }
+  .ch-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ch-kicker span{font-family:var(--f-disp);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+  .flame{width:18px;height:18px;fill:var(--lime-ink)}
+  .ch-title{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:6px}
+  .ch-title small{display:block;font-family:var(--f-disp);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-top:3px;letter-spacing:.18em}
+  .ch-desc{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.5}
+  .ch-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+  .ch-stats div{padding-right:10px;border-right:1px solid var(--line)}
+  .ch-stats div:last-child{border-right:0;padding-right:0;padding-left:10px}
+  .ch-stats div:nth-child(2){padding-left:10px}
+  .ch-stats em{display:block;font-style:normal;font-family:var(--f-disp);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+  .ch-stats b{display:block;font-family:var(--f-num);font-size:17px;font-weight:600;letter-spacing:-.03em;margin-top:1px}
+  .ch-stats b i{font-style:normal;font-family:var(--f-disp);font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.05em;margin-left:2px}
+
+  .ch-preview{padding:6px 17px 10px}
+  .ch-preview li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:9px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line2)}
+  .ch-preview li:last-child{border-bottom:0}
+  .ch-preview .k{font-family:var(--f-num);font-size:10px;font-weight:700;color:var(--ink3)}
+  .ch-preview li > span:last-child{font-family:var(--f-num);font-size:11.5px;font-weight:600;color:var(--ink2)}
+  .ch-preview b{display:block;font-family:var(--f-body);font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--lime-ink);margin-bottom:1px}
+  .ch-preview .n{display:block;font-family:var(--f-body);font-size:12.5px;font-weight:500;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+
+  .ch-foot{padding:4px 17px calc(15px);display:flex;gap:8px;align-items:center}
+  .ch-main{
+    flex:1;padding:13px;border-radius:11px;
+    background:var(--lime);color:var(--on-lime);
+    font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .15s,filter .15s;
+  }
+  .ch-main:active{transform:scale(.985);filter:brightness(.96)}
+  .ch-main.off{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .cbadge{font-family:var(--f-num);font-size:10px;font-weight:700;padding:6px 8px;border-radius:99px;background:var(--lime);color:var(--on-lime);letter-spacing:.02em}
+
+  /* challenge mode list */
+  .ch-row .slot{display:block;font-family:var(--f-body);font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--lime-ink);margin-bottom:1px}
+  .ch-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .ch-list-head .mono{font-family:var(--f-num);font-size:11px;font-weight:600;color:var(--ink2)}
+  .reset{font-size:11.5px;font-weight:600;color:var(--ink3);text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- footer ---------- */
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:22px 2px 0;margin-top:6px;
+    border-top:1px solid var(--line);
+  }
+  .foot b{font-family:var(--f-disp);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+  .foot span{font-size:10.5px;color:var(--ink2);letter-spacing:-.01em;text-align:right;line-height:1.5}
+  .foot em{display:block;font-style:normal;color:var(--ink3)}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);
+    display:flex;align-items:center;gap:12px;
+    padding:11px 14px;border-radius:12px;
+    background:var(--ink);color:var(--bg);
+    font-size:12.5px;font-weight:600;
+    box-shadow:0 16px 34px -14px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    z-index:20;max-width:calc(100% - 32px);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{font-weight:800;color:var(--lime);text-decoration:underline;text-underline-offset:2px;font-size:12.5px}
+
+  /* ---------- wide ---------- */
+  html[data-wide] .wrap{max-width:880px}
+  @media (min-width:720px){
+    html[data-wide] .panels{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+    html[data-wide] #hero{grid-column:1/-1}
+    html[data-wide] #challenge{grid-column:1/-1}
+    html[data-wide] .big{font-size:70px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">Fitmeal<i>BETA</i></div>
+    <div class="top-meta">
+      <span class="top-date" id="today">12.11 FRI</span>
+      <span class="top-tag">AI-built prototype</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="panels">
+
+    <section class="hero panel" id="hero">
+      <div class="hero-top">
+        <span class="eyebrow">오늘 남은 칼로리</span>
+        <span class="pill" id="modePill">일반 식단</span>
+      </div>
+      <div class="hero-fig">
+        <span class="big" id="remainV" aria-live="polite">0</span>
+        <span class="unit">kcal</span>
+      </div>
+      <div class="hero-sub"><b id="eatenV">0</b> 섭취 · 목표 <b id="goalV">2,400</b></div>
+      <div class="gauge" id="gauge"></div>
+      <div class="gauge-cap"><span>0</span><span id="gaugeGoal">2,400 kcal</span></div>
+    </section>
+
+    <section class="panel" id="macros">
+      <div class="sec-head"><h2>탄단지 균형</h2><span class="mono">Macros</span></div>
+      <div class="mrow">
+        <div class="mrow-top">
+          <span class="mlabel"><em class="dot-c"></em>탄수화물</span>
+          <span class="mval"><b id="cNow">0</b> / <span id="cGoal">260</span> g</span>
+        </div>
+        <div class="bar c"><span id="cBar"></span></div>
+      </div>
+      <div class="mrow">
+        <div class="mrow-top">
+          <span class="mlabel"><em class="dot-p"></em>단백질</span>
+          <span class="mval"><b id="pNow">0</b> / <span id="pGoal">180</span> g</span>
+        </div>
+        <div class="bar p"><span id="pBar"></span></div>
+      </div>
+      <div class="mrow">
+        <div class="mrow-top">
+          <span class="mlabel"><em class="dot-f"></em>지방</span>
+          <span class="mval"><b id="fNow">0</b> / <span id="fGoal">65</span> g</span>
+        </div>
+        <div class="bar f"><span id="fBar"></span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="meals">
+      <div class="sec-head">
+        <h2 id="mealsTitle">오늘의 식단</h2>
+        <span class="mono" id="mealsMeta">—</span>
+      </div>
+      <div id="mealBody"></div>
+    </section>
+
+    <section class="panel" id="challenge">
+      <div class="ch-top">
+        <div class="ch-kicker">
+          <span>Challenge routine · 01</span>
+          <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2c.4 3.4-1.1 5-2.6 6.5C8 10.5 6 12.3 6 15.4A6.3 6.3 0 0 0 12.4 22a6.5 6.5 0 0 0 6.5-6.6c0-3.6-2.2-5.2-3.6-7.3-1-1.5-1.3-3.2-1-5.4-.6.2-1.2.6-1.7 1.3Zm-.2 17.3c-1.7 0-3-1.3-3-3 0-1.6 1-2.4 1.9-3.5.6-.7 1.1-1.4 1.3-2.4 1.4 1.5 2.8 2.9 2.8 5.2 0 2.1-1.3 3.7-3 3.7Z"/></svg>
+        </div>
+        <h2 class="ch-title">내추럴 피지크 프로 스타일<small>High-protein · 6 meals</small></h2>
+        <p class="ch-desc">실존 선수·브랜드와 무관한 일반 컨셉 프리셋이에요. 버튼 한 번으로 오늘 식단이 이 루틴으로 바뀌고, 먹은 끼니를 하나씩 체크하면 진행률이 따라옵니다.</p>
+        <div class="ch-stats">
+          <div><em>Meals</em><b>6<i>끼</i></b></div>
+          <div><em>Calories</em><b>2,600<i>kcal</i></b></div>
+          <div><em>Protein</em><b>216<i>g</i></b></div>
+        </div>
+      </div>
+      <ol class="ch-preview" id="chPreview"></ol>
+      <div class="ch-foot">
+        <button class="ch-main" id="chBtn">이 루틴으로 따라하기 →</button>
+        <span class="cbadge" id="chBadge" hidden>0/6</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <b>Fitmeal</b>
+    <span>식단·루틴 트래커 · 체크한 내용은 자동 저장<em>1인 개발 프로토타입 · AI 제작</em></span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastAct" hidden>되돌리기</button></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var GOAL = {kcal:2400, c:260, p:180, f:65};
+  var MEALS = ['아침','점심','간식','저녁'];
+
+  var ROUTINE = {
+    goal:{kcal:2600, c:290, p:216, f:56},
+    meals:[
+      {slot:'기상 직후', name:'웨이 프로틴 1스쿱 + 바나나',        kcal:230, c:27, p:25, f:2},
+      {slot:'아침',      name:'오트밀 80g + 삶은 계란 3개',        kcal:514, c:52, p:29, f:21},
+      {slot:'점심',      name:'닭가슴살 200g + 현미밥 250g + 나물', kcal:770, c:86, p:72, f:11},
+      {slot:'운동 전',   name:'고구마 150g + 아몬드 20g',          kcal:305, c:47, p:6,  f:10},
+      {slot:'운동 후',   name:'웨이 프로틴 2스쿱 + 흰쌀밥 200g',   kcal:500, c:64, p:53, f:3},
+      {slot:'취침 전',   name:'그릭요거트 200g + 코티지치즈 100g', kcal:280, c:14, p:31, f:9}
+    ]
+  };
+
+  var SEED = [
+    {id:'b1', meal:'아침', name:'오트밀 80g + 블루베리', kcal:320, c:52, p:12, f:7, done:true},
+    {id:'b2', meal:'아침', name:'삶은 계란 3개',          kcal:210, c:1,  p:19, f:15, done:true},
+    {id:'b3', meal:'아침', name:'아메리카노',              kcal:5,   c:0,  p:0,  f:0, done:true},
+    {id:'l1', meal:'점심', name:'닭가슴살 150g',           kcal:250, c:0,  p:46, f:5, done:true},
+    {id:'l2', meal:'점심', name:'현미밥 200g',             kcal:310, c:64, p:6,  f:2, done:true},
+    {id:'l3', meal:'점심', name:'방울토마토 & 샐러드',     kcal:60,  c:9,  p:2,  f:2, done:true},
+    {id:'s1', meal:'간식', name:'그릭요거트 150g',         kcal:130, c:8,  p:15, f:4, done:false},
+    {id:'s2', meal:'간식', name:'프로틴 셰이크 (웨이 30g)', kcal:120, c:3,  p:24, f:1, done:false},
+    {id:'d1', meal:'저녁', name:'고구마 150g',             kcal:190, c:43, p:2,  f:0, done:false},
+    {id:'d2', meal:'저녁', name:'소고기 우둔살 150g',      kcal:200, c:0,  p:34, f:6, done:false},
+    {id:'d3', meal:'저녁', name:'브로콜리',                 kcal:45,  c:7,  p:4,  f:0, done:false}
+  ];
+  SEED.forEach(function(it,i){ it.t = i; });
+
+  var K_ITEM='fm.item.', K_CHITEM='fm.citem.', K_MODE='fm.ch.on', K_SEED='fm.seeded';
+  var SEGS = 32;
+
+  /* ---------- helpers ---------- */
+  function $(s,r){ return (r||document).querySelector(s); }
+  function el(tag,cls,html){ var n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; }
+  function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+  function seeded(){ return get(K_SEED)==='1'; }
+  function ensureSeed(){
+    if(seeded()) return;
+    SEED.forEach(function(it){ set(K_ITEM+it.id, JSON.stringify(it)); });
+    set(K_SEED,'1');
+  }
+
+  function storedItems(){
+    var out=[];
+    try{
+      for(var i=0;i<localStorage.length;i++){
+        var k=localStorage.key(i);
+        if(!k || k.indexOf(K_ITEM)!==0) continue;
+        try{
+          var o=JSON.parse(localStorage.getItem(k));
+          if(o && o.name) out.push(o);
+        }catch(e){}
+      }
+    }catch(e){}
+    out.sort(function(a,b){ return (a.t||0)-(b.t||0); });
+    return out;
+  }
+
+  function challengeOn(){ return get(K_MODE)==='1'; }
+  function chDone(i){ return get(K_CHITEM+i)==='1'; }
+
+  /* ---------- state read ---------- */
+  function current(){
+    var ch = challengeOn();
+    var goal = ch ? ROUTINE.goal : GOAL;
+    var items = ch
+      ? ROUTINE.meals.map(function(m,i){ return {id:String(i), slot:m.slot, meal:m.slot, name:m.name, kcal:m.kcal, c:m.c, p:m.p, f:m.f, done:chDone(i)}; })
+      : (seeded() ? storedItems() : SEED.map(function(x){ return {id:x.id, meal:x.meal, name:x.name, kcal:x.kcal, c:x.c, p:x.p, f:x.f, done:x.done}; }));
+    var eaten = items.filter(function(i){ return i.done; });
+    var sum = eaten.reduce(function(a,i){ return {kcal:a.kcal+i.kcal, c:a.c+i.c, p:a.p+i.p, f:a.f+i.f}; }, {kcal:0,c:0,p:0,f:0});
+    var total = items.reduce(function(a,i){ return a+i.kcal; }, 0);
+    return {ch:ch, goal:goal, items:items, sum:sum, total:total, doneCount:eaten.length};
+  }
+
+  /* ---------- build static bits ---------- */
+  var gauge = $('#gauge');
+  for(var g=0; g<SEGS; g++) gauge.appendChild(el('i'));
+
+  var chPreview = $('#chPreview');
+  ROUTINE.meals.forEach(function(m,i){
+    var li = el('li');
+    li.innerHTML = '<span class="k">0'+(i+1)+'</span>'+
+      '<span><b>'+esc(m.slot)+'</b><span class="n">'+esc(m.name)+'</span></span>'+
+      '<span>'+fmt(m.kcal)+'</span>';
+    chPreview.appendChild(li);
+  });
+
+  var d = new Date();
+  var DAYS = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  $('#today').textContent = ('0'+(d.getMonth()+1)).slice(-2)+'.'+('0'+d.getDate()).slice(-2)+' '+DAYS[d.getDay()];
+
+  /* ---------- render ---------- */
+  var R = null;
+  var rafId = 0, lastBig = -1;
+
+  function animBig(v){
+    var n = $('#remainV');
+    if(lastBig < 0){ lastBig = 0; }
+    var from = lastBig, to = v;
+    lastBig = v;
+    if(Math.abs(to-from) < 1){ n.textContent = fmt(to); return; }
+    cancelAnimationFrame(rafId);
+    var t0 = performance.now(), dur = 340;
+    (function step(now){
+      var k = Math.min(1,(now-t0)/dur);
+      var e = 1-Math.pow(1-k,3);
+      n.textContent = fmt(from + (to-from)*e);
+      if(k<1) rafId = requestAnimationFrame(step); else n.textContent = fmt(to);
+    })(performance.now());
+  }
+
+  function rowHTML(it, ch){
+    var mac = '<span class="imac"><b class="c">C'+fmt(it.c)+'</b><b class="p">P'+fmt(it.p)+'</b><b class="f">F'+fmt(it.f)+'</b></span>';
+    if(ch){
+      return '<div class="item ch-row'+(it.done?' done':'')+'" data-id="'+it.id+'" data-ch="1" role="checkbox" aria-checked="'+(!!it.done)+'" tabindex="0">'+
+        '<span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>'+
+        '<span class="itxt"><span class="slot">'+esc(it.slot)+'</span><span class="iname">'+esc(it.name)+'</span>'+mac+'</span>'+
+        '<span class="ikal">'+fmt(it.kcal)+'</span><span></span></div>';
+    }
+    return '<div class="item'+(it.done?' done':'')+'" data-id="'+esc(it.id)+'" role="checkbox" aria-checked="'+(!!it.done)+'" tabindex="0">'+
+      '<span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>'+
+      '<span class="itxt"><span class="iname">'+esc(it.name)+'</span>'+mac+'</span>'+
+      '<span class="ikal">'+fmt(it.kcal)+'</span>'+
+      '<button class="del" data-del="'+esc(it.id)+'" aria-label="삭제">✕</button></div>';
+  }
+
+  function formHTML(meal){
+    return '<form class="addform" data-form="'+esc(meal)+'" hidden>'+
+      '<input type="text" name="name" placeholder="음식 이름 (예: 닭가슴살 샐러드)" maxlength="40" autocomplete="off">'+
+      '<div class="nums">'+
+        '<input type="number" name="kcal" placeholder="kcal" inputmode="numeric" min="0" step="1">'+
+        '<input type="number" name="c" placeholder="탄" inputmode="numeric" min="0" step="1">'+
+        '<input type="number" name="p" placeholder="단" inputmode="numeric" min="0" step="1">'+
+        '<input type="number" name="f" placeholder="지" inputmode="numeric" min="0" step="1">'+
+      '</div>'+
+      '<div class="acts"><button class="btn-s ghost" type="button" data-cancel="1">취소</button><button class="btn-s" type="submit">추가</button></div>'+
+    '</form>';
+  }
+
+  function render(){
+    R = current();
+    var ch = R.ch, goal = R.goal, sum = R.sum;
+
+    /* hero */
+    var remain = goal.kcal - sum.kcal;
+    animBig(remain);
+    $('#hero').classList.toggle('over', remain < 0);
+    $('#eatenV').textContent = fmt(sum.kcal);
+    $('#goalV').textContent = fmt(goal.kcal);
+    $('#gaugeGoal').textContent = fmt(goal.kcal)+' kcal';
+    var pct = goal.kcal ? sum.kcal/goal.kcal : 0;
+    var lit = Math.max(0, Math.min(SEGS, Math.round(pct*SEGS)));
+    if(sum.kcal>0 && lit===0) lit = 1;
+    var segs = gauge.children;
+    for(var i=0;i<segs.length;i++) segs[i].classList.toggle('on', i<lit);
+    gauge.classList.toggle('over', sum.kcal>goal.kcal);
+
+    /* pill */
+    var pill = $('#modePill');
+    pill.textContent = ch ? 'CHALLENGE' : '일반 식단';
+    pill.classList.toggle('ch', ch);
+
+    /* macros */
+    [['c','cNow','cGoal','cBar'],['p','pNow','pGoal','pBar'],['f','fNow','fGoal','fBar']].forEach(function(a){
+      var v = sum[a[0]], gv = goal[a[0]] || 1;
+      $('#'+a[1]).textContent = fmt(v);
+      $('#'+a[2]).textContent = fmt(gv);
+      $('#'+a[3]).style.width = Math.min(100, (v/gv)*100).toFixed(1)+'%';
+    });
+
+    /* meals */
+    $('#mealsTitle').textContent = ch ? '챌린지 루틴 · 6끼' : '오늘의 식단';
+    $('#mealsMeta').textContent = '계획 '+fmt(R.total)+' kcal · '+R.items.length+'항목';
+    var body = $('#mealBody');
+
+    if(ch){
+      body.innerHTML =
+        '<div class="ch-list-head"><span class="mono">'+R.doneCount+'/'+R.items.length+' 완료</span>'+
+        '<button class="reset" id="chReset">루틴 초기화</button></div>'+
+        R.items.map(function(it){ return rowHTML(it,true); }).join('');
+    }else if(R.items.length===0){
+      body.innerHTML = '<p class="empty-row">오늘 식단이 비어 있어요. 아래에서 항목을 추가해 보세요.</p>'+
+        MEALS.map(function(m){ return '<div class="meal"><div class="meal-head"><span class="mnum">0'+(MEALS.indexOf(m)+1)+'</span><h3>'+m+'</h3><span class="mkcal">0<i>kcal</i></span></div>'+
+          '<button class="addbtn" data-add="'+m+'">＋ '+m+' 추가</button>'+formHTML(m)+'</div>'; }).join('');
+    }else{
+      body.innerHTML = MEALS.map(function(m,mi){
+        var its = R.items.filter(function(x){ return x.meal===m; });
+        var kcal = its.reduce(function(a,x){ return a+x.kcal; }, 0);
+        var dn = its.filter(function(x){ return x.done; }).length;
+        return '<div class="meal"><div class="meal-head"><span class="mnum">0'+(mi+1)+'</span><h3>'+m+'</h3>'+
+          '<span class="mkcal">'+fmt(kcal)+'<i>kcal</i></span>'+
+          (its.length? '<span class="mcount">'+dn+'/'+its.length+'</span>' : '')+
+          '</div>'+
+          its.map(function(it){ return rowHTML(it,false); }).join('')+
+          '<button class="addbtn" data-add="'+m+'">＋ '+m+' 추가</button>'+formHTML(m)+
+          '</div>';
+      }).join('');
+    }
+
+    /* challenge card */
+    var btn = $('#chBtn'), badge = $('#chBadge');
+    if(ch){
+      btn.textContent = '일반 식단으로 돌아가기';
+      btn.classList.add('off');
+      badge.hidden = false;
+      badge.textContent = R.doneCount+'/'+R.items.length;
+    }else{
+      btn.textContent = '이 루틴으로 따라하기 →';
+      btn.classList.remove('off');
+      badge.hidden = true;
+    }
+  }
+
+  /* ---------- actions ---------- */
+  function toggle(id, isCh){
+    if(isCh){
+      var i = +id;
+      set(K_CHITEM+i, chDone(i) ? '0' : '1');
+    }else{
+      if(!seeded()) ensureSeed();
+      var raw = get(K_ITEM+id);
+      if(!raw) return;
+      var o;
+      try{ o = JSON.parse(raw); }catch(e){ return; }
+      o.done = !o.done;
+      set(K_ITEM+id, JSON.stringify(o));
+    }
+    render();
+    buzz();
+  }
+
+  function buzz(){
+    if(navigator.vibrate) { try{ navigator.vibrate(8); }catch(e){} }
+  }
+
+  var toastTimer = null;
+  function toast(msg, undo){
+    var t = $('#toast'), m = $('#toastMsg'), b = $('#toastAct');
+    m.textContent = msg;
+    if(undo){ b.hidden = false; b.onclick = function(){ undo(); hideToast(); }; }
+    else { b.hidden = true; b.onclick = null; }
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 5000);
+  }
+  function hideToast(){ $('#toast').classList.remove('on'); }
+
+  function removeItem(id){
+    if(!seeded()) ensureSeed();
+    var key = K_ITEM+id, raw = get(key);
+    if(!raw) return;
+    del(key);
+    render();
+    toast('식단에서 삭제했어요', function(){ set(key, raw); render(); });
+  }
+
+  function addItem(meal, data){
+    ensureSeed();
+    var id = 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    set(K_ITEM+id, JSON.stringify({id:id, meal:meal, name:data.name, kcal:data.kcal, c:data.c, p:data.p, f:data.f, done:false, t:Date.now()}));
+    render();
+    toast(meal+'에 “‘'+data.name+'” 추가');
+  }
+
+  $('#mealBody').addEventListener('click', function(e){
+    var delBtn = e.target.closest('[data-del]');
+    if(delBtn){ e.stopPropagation(); removeItem(delBtn.getAttribute('data-del')); return; }
+
+    var addBtn = e.target.closest('[data-add]');
+    if(addBtn){
+      var meal = addBtn.getAttribute('data-add');
+      var form = $('#mealBody').querySelector('form[data-form="'+meal+'"]');
+      if(form){ form.hidden = !form.hidden; if(!form.hidden){ var f = form.querySelector('input[name=name]'); if(f) f.focus(); } }
+      return;
+    }
+
+    var cancel = e.target.closest('[data-cancel]');
+    if(cancel){ var f2 = cancel.closest('form'); if(f2) f2.hidden = true; return; }
+
+    if(e.target.closest('#chReset')){
+      ROUTINE.meals.forEach(function(_,i){ del(K_CHITEM+i); });
+      render();
+      toast('루틴 진행을 초기화했어요');
+      return;
+    }
+
+    var row = e.target.closest('.item');
+    if(row){ toggle(row.getAttribute('data-id'), row.getAttribute('data-ch')==='1'); }
+  });
+
+  $('#mealBody').addEventListener('keydown', function(e){
+    if(e.key!=='Enter' && e.key!==' ') return;
+    var row = e.target.closest('.item');
+    if(row && e.target===row){ e.preventDefault(); toggle(row.getAttribute('data-id'), row.getAttribute('data-ch')==='1'); }
+  });
+
+  $('#mealBody').addEventListener('submit', function(e){
+    var form = e.target.closest('form[data-form]');
+    if(!form) return;
+    e.preventDefault();
+    var meal = form.getAttribute('data-form');
+    var name = (form.querySelector('input[name=name]').value || '').trim();
+    if(!name){ form.querySelector('input[name=name]').focus(); return; }
+    function num(n){
+      var v = parseFloat(form.querySelector('input[name='+n+']').value);
+      return isFinite(v) && v>0 ? Math.round(v) : 0;
+    }
+    addItem(meal, {name:name, kcal:num('kcal'), c:num('c'), p:num('p'), f:num('f')});
+  });
+
+  $('#chBtn').addEventListener('click', function(){
+    set(K_MODE, challengeOn() ? '0' : '1');
+    render();
+    if(challengeOn()){
+      var m = $('#meals');
+      if(m && m.scrollIntoView) m.scrollIntoView({behavior:'smooth', block:'start'});
+      toast('루틴을 불러왔어요 · 먹은 끼니를 체크하세요');
+    }else{
+      toast('일반 식단으로 돌아왔어요');
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
