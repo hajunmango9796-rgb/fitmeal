@@ -5,22 +5,38 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>핏밀 식단 관리</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#6d6a65,#a3a09a);--line:light-dark(#e4e0d9,#2e2e2e);--acc:#ff4b2b;--c:#f2a900;--p:#2f6fff;--f:#ff5c9a}
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F7F9,#111315);
+  --card:light-dark(#FFFFFF,#1B1E22);
+  --ink:light-dark(#191F28,#F2F4F6);
+  --mut:light-dark(#6B7684,#9AA3AD);
+  --line:light-dark(#EEF1F4,#2A2E34);
+  --soft:light-dark(#F2F4F6,#24282D);
+  --acc:#00C471;--acc-deep:#00A862;--acc-soft:rgba(0,196,113,.10);
+  --c:#F59E0B;--p:#3B82F6;--f:#F43F5E;
+  --sh:0 2px 10px rgba(17,24,39,.03);--sh2:0 8px 24px rgba(17,24,39,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
-button,input,select,textarea{font:inherit;color:inherit}
-.btn{min-height:44px;border:0;border-radius:12px;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
-.btn.acc{background:var(--acc);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card{background:var(--card);border-radius:18px;padding:18px;margin:12px 0;border:1px solid var(--line)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.03em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+.btn{min-height:46px;border:0;border-radius:14px;padding:11px 18px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:active{transform:scale(.985)}
+.btn.acc{background:var(--acc);color:#fff;box-shadow:0 4px 14px var(--acc-soft)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(0,196,113,.35);outline-offset:2px}
+.card{background:var(--card);border-radius:20px;padding:20px;margin:12px 0;border:1px solid var(--line);box-shadow:var(--sh)}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .mut{color:var(--mut);font-size:14px}
-input,select,textarea{width:100%;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
-label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:46px;font-size:16px;border:1px solid transparent;border-radius:12px;padding:10px 13px;background:var(--soft)}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.8}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin:12px 0 6px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -31,11 +47,12 @@ label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
 <body>
 
 <style>
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 4px;max-width:640px;margin:0 auto}
-.logo{font-weight:900;font-size:22px;letter-spacing:-.5px}.logo b{color:var(--acc)}
-.datenav{display:flex;align-items:center;gap:4px}
-.datenav button{width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer;border-radius:10px}
-.datenav span{font-weight:700;font-size:15px;min-width:92px;text-align:center}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 6px;max-width:640px;margin:0 auto}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.06em}.logo b{color:var(--acc)}
+.datenav{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px;box-shadow:var(--sh)}
+.datenav button{width:40px;height:40px;border:0;background:transparent;font-size:19px;color:var(--mut);cursor:pointer;border-radius:999px}
+.datenav button:active{background:var(--soft)}
+.datenav span{font-weight:700;font-size:14px;min-width:86px;text-align:center}
 </style>
 <header>
   <div class="logo">핏<b>밀</b></div>
@@ -43,31 +60,34 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
 .ring{position:relative;width:150px;height:150px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring .big{font-size:34px;font-weight:900;line-height:1}
-.bar{margin:8px 0}.bar .t{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
-.bar .tr{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
-.bar .tr i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.ring .big{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.bar{margin:10px 0}.bar .t{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+.bar .t span:first-child{color:var(--mut);font-weight:600}
+.bar .tr{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar .tr i{display:block;height:100%;border-radius:999px;transition:width .5s}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.acts .btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;font-size:14px}
+.acts .btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;font-size:13.5px;border-radius:18px;min-height:76px}
+.acts .btn.acc{box-shadow:0 6px 16px var(--acc-soft)}
 .acts svg{width:24px;height:24px}
-.food{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.food{display:flex;gap:10px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
 .food:first-child{border-top:0}
-.food .nm{flex:1;font-weight:500}.food .mac{font-size:13px;color:var(--mut)}
-.food .k{font-weight:900}
-.x{width:44px;height:44px;border:0;background:transparent;color:var(--mut);font-size:20px;cursor:pointer;flex:none}
-.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:20px;background:var(--line);margin-right:4px;font-weight:500}
+.food .nm{flex:1;font-weight:600}.food .mac{font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.food .k{font-weight:800}
+.x{width:40px;height:40px;border:0;background:transparent;color:var(--mut);font-size:19px;cursor:pointer;flex:none;border-radius:999px}
+.x:active{background:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc-deep);margin-right:5px;font-weight:700;vertical-align:1px}
 @media(max-width:400px){.hero{grid-template-columns:1fr;justify-items:center}.hero>div:last-child{width:100%}}
 </style>
 <style>
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.hot{background:var(--acc);color:#fff;border-color:var(--acc)}
-.done{background:#1a9e5a!important;color:#fff!important}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;transition:background .12s}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip.hot{background:var(--acc);color:#fff}
+.done{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
 </style>
 <main class="wrap">
 <section id="v-today">
@@ -115,29 +135,46 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 </main>
 
 <style>
-.meal{padding:14px 0;border-top:1px solid var(--line)}.meal:first-child{border-top:0}
-.meal.today{background:light-dark(#fff3ef,#2a1714);margin:0 -18px;padding:14px 18px}
+.meal{margin-top:10px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid transparent}
+.meal.today{background:var(--acc-soft);border-color:rgba(0,196,113,.28)}
 .meal .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.meal .d{font-weight:900;font-size:17px}.meal .kc{font-weight:900;color:var(--acc)}
-.meal ul{margin:6px 0;padding-left:18px;font-size:15px}
-.mini{display:flex;gap:10px;font-size:13px;color:var(--mut)}
-.mini b{font-weight:700}
+.meal .d{font-weight:800;font-size:16px;letter-spacing:-.02em}.meal .kc{font-weight:800;color:var(--acc-deep)}
+.meal ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.6}
+.meal li{position:relative;padding-left:13px}
+.meal li::before{content:"";position:absolute;left:1px;top:9px;width:5px;height:5px;border-radius:999px;background:var(--acc);opacity:.55}
+.mini{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:8px}
+.mini b{font-weight:700;color:var(--ink)}
+</style>
+<style>
+.schNow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:12px;border:1px solid transparent}
+.schNow b{font-size:17px;line-height:1.3;letter-spacing:-.02em}
+.schNow .mut{font-size:12.5px;margin-top:2px}
+.schHit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;min-height:56px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--sh);transition:border-color .12s,transform .12s}
+.schHit:active{border-color:var(--acc);transform:scale(.995)}
+.schHit b{font-size:15px;letter-spacing:-.02em}
+.schHit .s{font-size:12.5px;color:var(--mut);display:block;margin-top:2px;line-height:1.45;letter-spacing:-.01em}
+.schHit .go{flex:none;color:var(--acc-deep);font-weight:700;font-size:13px}
 </style>
 <main class="wrap"><section id="v-meal" hidden>
-  <div class="card"><h2 style="font-size:24px">급식</h2>
-  <div class="goal" id="schTabs" style="grid-template-columns:1fr 1fr;margin:10px 0"><button data-s="dp">덕풍중</button><button data-s="ps">풍산고</button></div>
-  <p class="mut" id="schNote" style="margin:0"></p><p class="mut" style="margin:4px 0 0">나이스(NEIS)에 학교가 올린 공식 급식 정보예요. 3월 이후 풍산고 급식은 학교가 올리면 넣어 드릴게요.</p>
-  <div id="mealList"></div></div>
+  <div class="card">
+    <div class="row" style="align-items:center"><h2 style="font-size:24px;flex:1">급식</h2><button class="btn ghost" id="schReload" style="flex:none;min-height:40px;padding:0 14px;font-size:14px">새로고침</button></div>
+    <div class="schNow" id="schNow"></div>
+    <label for="schQ" style="margin-top:14px">학교 찾기</label>
+    <div class="row"><input id="schQ" placeholder="예: 하남 덕풍중, 풍산고" autocomplete="off" style="flex:3 1 160px"><button class="btn" id="schFind" style="flex:none">검색</button></div>
+    <div id="schHits"></div>
+    <p class="mut" id="schNote" style="margin:10px 0 0"></p>
+    <div id="mealList"></div>
+  </div>
 </section></main>
 
 <style>
 .ib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ib .s{background:var(--bg);border-radius:12px;padding:12px}
-.ib .v{font-size:26px;font-weight:900;line-height:1.1}.ib .u{font-size:13px;color:var(--mut)}
-.ib .dl{font-size:13px;font-weight:700}
+.ib .s{background:var(--soft);border-radius:16px;padding:14px}
+.ib .v{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.03em}.ib .u{font-size:12.5px;font-weight:400;color:var(--mut)}
+.ib .dl{font-size:12.5px;font-weight:700;margin-top:2px}
 .fig{position:relative;height:200px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.lg{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-.note{white-space:pre-wrap;font-size:15px;background:var(--bg);border-radius:12px;padding:12px;margin-top:10px}
+.lg{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}.lg i{display:inline-block;width:9px;height:9px;border-radius:999px;margin-right:5px}
+.note{white-space:pre-wrap;font-size:15px;background:var(--soft);border-radius:16px;padding:14px;margin-top:10px}
 </style>
 <main class="wrap"><section id="v-inbody" hidden>
   <div class="card">
@@ -164,14 +201,15 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 </section></main>
 
 <style>
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px;text-align:center}
-.wk .b{min-height:40px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--mut);padding:2px;margin-top:3px;line-height:1.2}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;text-align:center}
+.wk .b{min-height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--mut);padding:3px;margin-top:4px;line-height:1.2}
 .wk .b.on{background:var(--ink);color:var(--bg)}.wk .b.t{background:var(--acc);color:#fff}
-.yt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.yt a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:#ff0033;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
-.dd{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.dd .n{min-width:84px;text-align:center;padding:8px 0;border-radius:10px;background:var(--acc);color:#fff;font-weight:900;font-size:18px}
-.dd .n.past{background:var(--line);color:var(--mut)}
+.yt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.yt a{flex:none;min-height:42px;display:inline-flex;align-items:center;padding:0 15px;border-radius:999px;background:#FF3B30;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.yt a+a{background:var(--soft);color:var(--ink)}
+.dd{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.dd .n{min-width:80px;text-align:center;padding:9px 0;border-radius:14px;background:var(--acc-soft);color:var(--acc-deep);font-weight:800;font-size:17px;letter-spacing:-.03em}
+.dd .n.past{background:var(--soft);color:var(--mut)}
 </style>
 <main class="wrap"><section id="v-work" hidden>
   <div class="card">
@@ -189,38 +227,40 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 
 <style>
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal .h{text-align:center;font-size:13px;color:var(--mut)}
-.cal button{aspect-ratio:.82;border-radius:10px;border:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:4px 2px;cursor:pointer;min-height:44px}
-.cal button .d{font-size:13px;font-weight:700}.cal button .dot{width:8px;height:8px;border-radius:4px;margin-top:2px}
-.cal button .w{font-size:10px;font-weight:700;color:var(--p);line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cal button.sel{outline:2px solid var(--acc)}.cal button.tdy{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cal .h{text-align:center;font-size:12.5px;font-weight:600;color:var(--mut);padding-bottom:4px}
+.cal button{aspect-ratio:.8;border-radius:12px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;padding:5px 2px;cursor:pointer;min-height:46px}
+.cal button .d{font-size:13px;font-weight:600}.cal button .dot{width:6px;height:6px;border-radius:999px;margin-top:3px}
+.cal button .w{font-size:10px;font-weight:700;color:var(--p);line-height:1.1;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:2px}
+.cal button.sel{outline:2px solid var(--acc);outline-offset:-1px}.cal button.tdy{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.stat .big{font-size:clamp(32px,9vw,44px);font-weight:900;line-height:1}
-.stat .tr{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}.stat .tr i{display:block;height:100%}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.stat .big{font-size:clamp(32px,9vw,42px);font-weight:800;line-height:1;letter-spacing:-.04em;margin-top:2px}
+.stat .tr{height:7px;border-radius:999px;background:var(--soft);overflow:hidden;margin:10px 0}.stat .tr i{display:block;height:100%;border-radius:999px}
+.stat .mut+.big{margin-top:4px}
 </style>
 <main class="wrap"><section id="v-cal" hidden>
   <div class="row" style="margin-top:8px"><button class="btn ghost" id="calPrev" style="flex:none" aria-label="이전 달">‹</button><h2 id="calTitle" style="font-size:24px;text-align:center"></h2><button class="btn ghost" id="calNext" style="flex:none" aria-label="다음 달">›</button></div>
   <div class="stat" style="margin-top:12px" id="calStat"></div>
   <div class="card"><div class="cal" id="calGrid"></div>
-    <div class="chips mut" style="font-size:13px;gap:12px"><span><i class="dotl" style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#1a9e5a"></i> 지킴</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#f2a900"></i> 조금 벗어남</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#d63b2a"></i> 많이 벗어남</span><span style="color:var(--p)">파란 글씨 = 운동</span></div></div>
+    <div class="chips mut" style="font-size:13px;gap:12px"><span><i style="display:inline-block;width:8px;height:8px;border-radius:999px;background:#00C471"></i> 지킴</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:999px;background:#F59E0B"></i> 조금 벗어남</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:999px;background:#F43F5E"></i> 많이 벗어남</span><span style="color:var(--p)">파란 글씨 = 운동</span></div></div>
   <div class="card" id="calDay"></div>
   <p class="mut">식단은 칼로리가 목표의 90~110%이고 단백질을 목표의 80% 이상 먹은 날을 '지킴'으로 세요. 운동 달성률은 내 정보의 운동량(주 몇 회)을 목표로 계산해요.</p>
 </section></main>
 
 <style>
 .goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.goal button{min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
-.goal button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.tgt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin-top:10px}
-.tgt div{background:var(--bg);border-radius:12px;padding:10px 4px}.tgt b{display:block;font-size:20px;font-weight:900}
-.tgt span{font-size:12px;color:var(--mut)}
+.goal button{min-height:56px;border-radius:16px;border:1px solid transparent;background:var(--soft);color:var(--mut);font-weight:700;cursor:pointer;transition:background .12s,color .12s}
+.goal button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 14px var(--acc-soft)}
+.tgt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:12px}
+.tgt div{background:var(--soft);border-radius:16px;padding:12px 4px}.tgt b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.tgt span{font-size:11.5px;color:var(--mut);font-weight:600}
 </style>
 <main class="wrap"><section id="v-me" hidden>
   <div class="card">
     <h2 style="font-size:24px">목표와 내 정보</h2>
     <label>나는</label>
     <div class="goal" id="kindBtns" style="grid-template-columns:1fr 1fr"><button data-k="student">학생 (급식)</button><button data-k="adult">성인 (직접 입력)</button></div>
+    <div id="meSchRow"><label>내 학교 (급식)</label><div class="schNow" id="meSch" style="margin-top:0"></div></div>
     <label>목표</label>
     <div class="goal" id="goalBtns"><button data-g="cut">체지방 감량</button><button data-g="keep">유지·린매스업</button><button data-g="bulk">벌크업</button></div>
     <div class="grid2">
@@ -247,21 +287,25 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
   <p class="mut" style="margin:6px 0 0" id="safeP"></p></div>
   <button class="btn ghost" id="redo" style="width:100%">처음 설정 다시 하기</button>
   <p class="mut" style="text-align:center" id="syncMsg">기록은 이 기기에 저장돼요.</p>
-  <p class="mut" style="text-align:center;font-size:13px">버전 12.11</p>
+  <p class="mut" style="text-align:center;font-size:13px">버전 12.12</p>
 </section></main>
 
 <style>
 .ob{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 0 40px}
-.ob h1{font-size:32px;font-weight:900;margin:8px 0}
-.ob .big{font-size:52px;font-weight:900;color:var(--acc);line-height:1}
-.mt{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;align-items:center;margin-top:8px}
-.next{display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px;margin-top:12px}
-.next b{font-size:22px;font-weight:900}.next .s{font-size:14px;opacity:.8}
-.toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;z-index:30;display:flex;gap:10px;align-items:center}
+.ob h1{font-size:30px;font-weight:800;margin:10px 0 6px;letter-spacing:-.04em}
+.ob .big{font-size:52px;font-weight:800;color:var(--acc);line-height:1;letter-spacing:-.05em}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:8px;align-items:center;margin-top:8px}
+.next{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#00C471,#00A862);color:#fff;border-radius:20px;padding:16px 18px;margin-top:12px;box-shadow:0 8px 22px var(--acc-soft)}
+.next b{font-size:21px;font-weight:800;letter-spacing:-.03em}.next .s{font-size:13.5px;opacity:.9}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;background:light-dark(#191F28,#F2F4F6);color:light-dark(#fff,#191F28);border-radius:16px;padding:14px 18px;font-weight:600;font-size:14.5px;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(17,24,39,.18)}
 </style>
 <div class="ob" id="ob" hidden><div class="wrap">
   <div class="card"><p class="mut" id="obStep">1 / 4</p>
-  <div id="ob0"><h1>반가워요!</h1><p class="mut">학생이면 학교 급식 메뉴와 칼로리를 보여줘요. 성인이면 먹은 음식만 기록하면 돼요.</p><div class="goal" id="obKind" style="grid-template-columns:1fr 1fr"><button data-k="student">학생 (급식)</button><button data-k="adult">성인 (직접 입력)</button></div></div>
+  <div id="ob0"><h1>반가워요!</h1><p class="mut">학생이면 학교 급식 메뉴와 칼로리를 보여줘요. 성인이면 먹은 음식만 기록하면 돼요.</p><div class="goal" id="obKind" style="grid-template-columns:1fr 1fr"><button data-k="student">학생 (급식)</button><button data-k="adult">성인 (직접 입력)</button></div>
+    <div id="obSchBox" hidden><label for="obSchQ" style="margin-top:18px">다니는 학교</label>
+      <div class="row"><input id="obSchQ" placeholder="예: 하남 덕풍중, 풍산고" autocomplete="off" style="flex:3 1 160px"><button class="btn ghost" id="obSchFind" style="flex:none">찾기</button></div>
+      <div id="obSchHits"></div>
+      <p class="mut" id="obSchNow" style="margin:10px 0 0"></p></div></div>
   <div id="ob1" hidden><h1>무엇이 목표예요?</h1><div class="goal" id="obGoal"><button data-g="cut">체지방 감량</button><button data-g="keep">유지·린매스업</button><button data-g="bulk">벌크업</button></div>
     <div class="grid2"><div><label for="oSex">성별</label><select id="oSex"><option value="m">남</option><option value="f">여</option></select></div><div><label for="oAge">나이</label><input id="oAge" type="number" inputmode="numeric"></div><div><label for="oH">키(cm)</label><input id="oH" type="number" inputmode="decimal"></div><div><label for="oW">체중(kg)</label><input id="oW" type="number" inputmode="decimal"></div></div>
     <label for="oAct">운동량</label><select id="oAct"><option value="1.375">헬스 주 1~2회</option><option value="1.55">헬스 주 3~4회</option><option value="1.725">헬스 주 5회 이상</option><option value="1.9">헬스 + 다른 운동부</option></select></div>
@@ -272,10 +316,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 <div class="toast" id="toast" hidden></div>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{border:0;background:transparent;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mut);cursor:pointer}
-nav button[aria-current=page]{color:var(--acc);font-weight:700}
-nav svg{width:24px;height:24px}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{border:0;background:transparent;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--mut);cursor:pointer;transition:color .12s}
+nav button[aria-current=page]{color:var(--acc);font-weight:800}
+nav svg{width:23px;height:23px;stroke-width:1.9}
 </style>
 <nav>
   <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>오늘</button>
@@ -323,12 +367,14 @@ const MEALS_DP=[
 ["20261229","발아현미밥 / 근대된장국(북어채)(고) (5.6.9) / 콩나물무침(고) (5) / 고추장제육볶음+무쌈 (5.6.10.13.18) / 배추김치(고) (9) / 과일(사과)",764.4,101.8,48.8,16.4],
 ["20261230","카레라이스 (2.5.6.10.12.13.16.18) / 그린망고샐러드 (2.14) / 탄두리치킨(고) (2.5.6.12.13.15.16.18) / 깍두기(고) (9) / 음료(선택) (13)",1039.6,151.9,39.4,29.0],
 ["20261231","멸치주먹밥 (5.6.13) / 반미(샌드위치) (1.2.5.6.10.12.13.15.16.18) / 유부우동국 (1.5.6.9.13) / 깍두기(고) (9) / 음료(패션후르츠) (13)",848.0,139.3,26.8,19.9]];
-const SCH={dp:{name:'덕풍중',data:{}},ps:{name:'풍산고',data:{}}};
-MEALS_DP.forEach(([d,m,k,c,p,f])=>SCH.dp.data[d]={d,m,k,c,p,f});
-MEALS0.forEach(([d,m,k,c,p,f])=>SCH.ps.data[d]={d,m,k,c,p,f});
-// 1월 4일까지는 덕풍중, 3월 4일부터는 풍산고 급식이에요
-const schoolOn=d=>d<'20270105'?'dp':d>='20270304'?'ps':null;
-const mealOn=d=>{const s=schoolOn(d);return s?SCH[s].data[d]:null};
+// 학교를 고르기 전이나 나이스에 연결하지 못했을 때 보여 줄 예시 급식
+const SAMPLE={dp:{name:'덕풍중학교',data:{}},ps:{name:'풍산고등학교',data:{}}};
+MEALS_DP.forEach(([d,m,k,c,p,f])=>SAMPLE.dp.data[d]={d,m,k,c,p,f});
+MEALS0.forEach(([d,m,k,c,p,f])=>SAMPLE.ps.data[d]={d,m,k,c,p,f});
+const sampleFor=()=>{const n=S.school?.name||'';return n.includes('덕풍중')?SAMPLE.dp:n.includes('풍산고')?SAMPLE.ps:null};
+let MEAL={};      // 지금 고른 학교의 급식 (20261211 -> {d,m,k,c,p,f})
+let MEALNOTE='';  // 급식 목록 아래에 붙는 안내
+const mealOn=d=>MEAL[d]||(sampleFor()?.data[d]||null);
 
 // 음식별 100g 기준 영양성분 [이름, kcal, 탄수화물, 단백질, 지방, 1인분(g)]
 const FOODDB=[
@@ -383,9 +429,8 @@ const ymd0=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.ge
 const r0=n=>Math.round(+n||0);
 const WK='일월화수목금토';
 let cur=new Date();cur.setHours(12,0,0,0);
-let mealTab=schoolOn(ymd0(new Date()))||'ps';
 const KEY='fitmeal-v1';
-let S={profile:{sex:'m',age:17,height:173,weight:65,act:'1.55',goal:'keep',kcal:null,setup:false,times:[{n:'아침',t:'07:00'},{n:'점심(급식)',t:'12:30'},{n:'간식',t:'16:30'},{n:'저녁',t:'19:00'}],kind:'student'},inbody:[],foods:[],workouts:{},contests:[],plans:{},planSets:[],activePlan:null,planAuto:false,planDone:{}};
+let S={profile:{sex:'m',age:17,height:173,weight:65,act:'1.55',goal:'keep',kcal:null,setup:false,times:[{n:'아침',t:'07:00'},{n:'점심(급식)',t:'12:30'},{n:'간식',t:'16:30'},{n:'저녁',t:'19:00'}],kind:'student'},inbody:[],foods:[],workouts:{},contests:[],plans:{},planSets:[],activePlan:null,planAuto:false,planDone:{},school:null};
 const DEF=JSON.parse(JSON.stringify(S.profile));
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){S=Object.assign(S,x);S.profile=Object.assign({},DEF,x.profile)}}catch(e){}
 // 예전 한 개짜리 식단 계획(plans)을 '내 식단' 폴더로 옮겨요
@@ -430,7 +475,7 @@ function renderToday(){
   $('#ringArc').style.strokeDashoffset=270.2*(1-Math.min(1,K/t.kcal));
   const left=t.kcal-K;
   $('#leftTxt').textContent=left>=0?r0(left).toLocaleString()+' kcal 더 먹을 수 있어요':r0(-left).toLocaleString()+' kcal 넘었어요';
-  $('#ringArc').style.stroke=left<-150?'#c0392b':'var(--acc)';
+  $('#ringArc').style.stroke=left<-150?'#F43F5E':'var(--acc)';
   $('#bars').innerHTML=[['탄수화물',C,t.c,'--c'],['단백질',P,t.p,'--p'],['지방',F,t.f,'--f']].map(([n,v,g,c])=>
     `<div class="bar"><div class="t"><span>${n}</span><span class="num">${r0(v)} / ${g}g</span></div><div class="tr"><i style="width:${Math.min(100,v/g*100)}%;background:var(${c})"></i></div></div>`).join('');
   $('#foodList').innerHTML=fs.length?fs.map(f=>`<div class="food"><div class="nm">${f.src?`<span class="tag">${esc(f.src)}</span>`:''}${esc(f.name)}<div class="mac num">탄 ${r0(f.c)} · 단 ${r0(f.p)} · 지 ${r0(f.f)}g</div></div><div class="k num">${r0(f.kcal)}</div><button class="x" data-del="${esc(f.id)}" aria-label="삭제">×</button></div>`).join('')
@@ -438,7 +483,7 @@ function renderToday(){
   const m=mealOn(ymd(cur).replace(/-/g,''));
   const adult=S.profile.kind==='adult';
   $('#addLunch').hidden=adult;document.querySelector('.acts').style.gridTemplateColumns=adult?'repeat(2,minmax(0,1fr))':'';
-  $('#addLunch').disabled=!m;$('#addLunch').style.opacity=m?1:.4;
+  $('#addLunch').disabled=false;$('#addLunch').style.opacity=(S.school&&m)?1:.5;
   renderChips();renderPlanToday();
 }
 $('#foodList').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;S.foods=S.foods.filter(f=>f.id!==id);del();renderToday()});
@@ -452,11 +497,15 @@ function lunchPick(m){
   const pb=$('#photoBox');pb.hidden=false;$('#photoPrev').hidden=true;
   $('#photoPick').hidden=true;
   $('#photoMsg').textContent='얼마나 먹었나요? 남긴 만큼 줄여 주세요.';
-  pb.querySelector('h3').textContent=SCH[schoolOn(m.d)].name+' 급식';
+  pb.querySelector('h3').textContent=(schoolName()||'학교')+' 급식';
   $('#photoItems').innerHTML=`<p style="margin:8px 0">${dishes(m.m).map(esc).join(', ')}</p><div class="goal" id="portion"><button data-x=".5">반만</button><button data-x="1" aria-pressed="true">다 먹음</button><button data-x="1.5">더 받음</button></div>`;
   pending={kind:'lunch',m,x:1};$('#photoSave').disabled=false;
 }
-$('#addLunch').onclick=()=>{const m=mealOn(ymd(cur).replace(/-/g,''));if(m)lunchPick(m)};
+$('#addLunch').onclick=()=>{
+  if(!S.school){toastMsg('먼저 급식 탭에서 다니는 학교를 찾아 주세요.');location.hash='meal';show('meal');const q=$('#schQ');if(q)q.focus();return}
+  const m=mealOn(ymd(cur).replace(/-/g,''));
+  if(m)lunchPick(m);else toastMsg((cur.getMonth()+1)+'/'+cur.getDate()+'은 이 학교 급식 정보가 없어요.');
+};
 $('#photoItems').addEventListener('click',e=>{
   const b=e.target.closest('[data-x]');
   if(b&&pending?.kind==='lunch'){pending.x=+b.dataset.x;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
@@ -495,7 +544,7 @@ $('#photoSave').onclick=()=>{
   if(!pending)return;
   if(pending.kind==='lunch'){
     const {m,x}=pending;
-    addFood({name:SCH[schoolOn(ymd(cur).replace(/-/g,''))].name+' 급식'+(x!==1?` (${x===.5?'반':'1.5배'})`:''),kcal:m.k*x,c:m.c*x,p:m.p*x,f:m.f*x,src:'급식'});
+    addFood({name:(schoolName()||'학교')+' 급식'+(x!==1?` (${x===.5?'반':'1.5배'})`:''),kcal:m.k*x,c:m.c*x,p:m.p*x,f:m.f*x,src:'급식'});
   }else{
     document.querySelectorAll('#photoItems .pi').forEach(row=>{
       if(!row.querySelector('input[type=checkbox]').checked)return;
@@ -550,21 +599,122 @@ $('#mSave').onclick=()=>{const n=$('#mName').value.trim();if(!n)return;if($('#mK
   ['#mName','#mG','#mK','#mC','#mP','#mF'].forEach(s=>$(s).value='');$('#mHits').innerHTML='';mBase=null;$('#manualBox').hidden=true;renderToday()};
 
 /* ---------- 급식 ---------- */
+const schoolName=()=>S.school?.name||'';
+function syncSchoolUI(){
+  const ob=$('#obSchNow');if(ob)ob.textContent=S.school?'고른 학교: '+S.school.name+' (급식 탭에서 바꿀 수 있어요)':'학교를 고르면 급식 메뉴와 칼로리가 바로 나와요. 나중에 급식 탭에서 바꿀 수 있어요.';
+  const me=$('#meSch');if(!me)return;
+  me.innerHTML=S.school
+    ?`<div style="flex:1;min-width:0"><b>${esc(S.school.name)}</b><div class="mut">${esc(S.school.addr||S.school.office||'')}</div></div><button class="btn ghost" id="meSchBtn" style="flex:none;min-height:40px;padding:0 14px;font-size:14px">바꾸기</button>`
+    :`<div style="flex:1;min-width:0"><b>아직 학교를 고르지 않았어요</b><div class="mut">급식 탭에서 학교를 찾아 고르면 메뉴가 나와요.</div></div><button class="btn acc" id="meSchBtn" style="flex:none;min-height:40px;padding:0 14px;font-size:14px">학교 찾기</button>`;
+}
+const MKEY='fitmeal-meals-v1';
+let MC={};try{MC=JSON.parse(localStorage.getItem(MKEY)||'{}')||{}}catch(e){MC={}}
+const saveMC=()=>{try{localStorage.setItem(MKEY,JSON.stringify(MC))}catch(e){}}
+function parseMealRow(r){
+  const cal=parseFloat(String(r.CAL_INFO||'').replace(/[^\d.]/g,''));
+  const nt=String(r.NTR_INFO||'');
+  const g=k=>{const m=nt.match(new RegExp(k+'\\s*\\(g\\)\\s*:\\s*([\\d.]+)'));return m?+m[1]:0};
+  return{d:String(r.MLSV_YMD||''),mealCode:String(r.MMEAL_SC_CODE||''),kind:String(r.MMEAL_SC_NM||''),
+    m:String(r.DDISH_NM||'').replace(/<br\s*\/?>/gi,' / ').replace(/[ \t]+/g,' ').trim(),
+    k:isNaN(cal)?0:cal,c:g('탄수화물'),p:g('단백질'),f:g('지방')};
+}
+async function fetchMeals(s){
+  const from=ymd(new Date(Date.now()-21*864e5)).replace(/-/g,'');
+  const to=ymd(new Date(Date.now()+35*864e5)).replace(/-/g,'');
+  const out={};
+  for(let page=1;page<=3;page++){
+    const u='https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex='+page+'&pSize=100'
+      +'&ATPT_OFCDC_SC_CODE='+encodeURIComponent(s.atpt)+'&SD_SCHUL_CODE='+encodeURIComponent(s.code)
+      +'&MLSV_FROM_YMD='+from+'&MLSV_TO_YMD='+to;
+    const res=await fetch(u,{cache:'no-store'});
+    if(!res.ok)throw new Error('http '+res.status);
+    const j=await res.json();
+    const rows=(j.mealServiceDietInfo&&j.mealServiceDietInfo[1]&&j.mealServiceDietInfo[1].row)||[];
+    if(!rows.length)break;
+    rows.forEach(r=>{const m=parseMealRow(r);if(!m.d)return;
+      const had=out[m.d];
+      // 하루에 급식이 둘이면 중식을 먼저 보여 줘요
+      if(!had||(m.mealCode==='2'&&had.mealCode!=='2'))out[m.d]=m});
+    if(rows.length<100)break;
+  }
+  return out;
+}
+let mealBusy=false;
+async function loadMeals(){
+  const s=S.school;
+  if(!s){MEAL={};MEALNOTE='';renderMeals();renderToday();renderNext();return}
+  if(mealBusy)return;mealBusy=true;
+  const c=MC[s.code];if(c&&c.data)MEAL=c.data;
+  renderMeals();renderToday();
+  let ok=false;
+  try{
+    const data=await fetchMeals(s);
+    if(S.school&&S.school.code===s.code){
+      MEAL=data;MC[s.code]={ts:Date.now(),data};saveMC();ok=true;
+      MEALNOTE=Object.keys(data).length?'':'나이스에 이 학교 급식이 아직 올라오지 않았어요.';
+    }
+  }catch(e){}
+  mealBusy=false;
+  if(S.school&&S.school.code!==s.code){loadMeals();return}
+  if(!ok)MEALNOTE='나이스에 연결하지 못했어요. '+(Object.keys(MEAL).length?'휴대폰에 저장해 둔 급식 정보를 보여 드려요.':'인터넷 연결을 확인하고 위의 새로고침을 눌러 주세요.');
+  renderMeals();renderToday();renderNext();
+}
 function renderMeals(){
   const today=ymd(new Date()).replace(/-/g,'');
-  const meals=SCH[mealTab].data;document.querySelectorAll('#schTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===mealTab));
-  $('#schNote').textContent=mealTab==='dp'?'1월 4일까지 오늘 탭의 급식은 덕풍중 기준이에요.':'3월 4일부터 오늘 탭의 급식은 풍산고 기준이에요.';
-  const ks=Object.keys(meals).sort();const up=ks.filter(k=>k>=today),past=ks.filter(k=>k<today).reverse();
+  const s=S.school;
+  $('#schNow').innerHTML=s
+    ?`<div style="flex:1;min-width:0"><b>${esc(s.name)}</b><div class="mut">${esc([s.knd,s.office,s.addr].filter(Boolean).join(' · '))}</div></div><button class="btn ghost" id="schChange" style="flex:none;min-height:38px;padding:0 13px;font-size:13.5px">다른 학교</button>`
+    :`<div style="flex:1;min-width:0"><b>어느 학교 급식인가요?</b><div class="mut">아래에서 학교 이름을 검색해 고르면 그 학교 급식이 나와요.</div></div>`;
+  if(!s){$('#schNote').textContent='';$('#mealList').innerHTML='<p class="mut" style="margin-top:14px">학교를 고르면 나이스(NEIS)에서 오늘과 다가오는 급식을 바로 불러와요.</p>';return}
+  const meals=Object.keys(MEAL).length?MEAL:(sampleFor()?.data||{});
+  const ks=Object.keys(meals).sort();
+  const up=ks.filter(k=>k>=today),past=ks.filter(k=>k<today).reverse();
   const card=k=>{const m=meals[k];const d=new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6));
-    return `<div class="meal${k===today?' today':''}"><div class="hd"><span class="d">${d.getMonth()+1}/${d.getDate()} (${WK[d.getDay()]})${k===today?' 오늘':''}</span><span class="kc num">${r0(m.k)} kcal</span></div><ul>${dishes(m.m).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="mini num"><span>탄 <b>${r0(m.c)}</b>g</span><span>단 <b>${r0(m.p)}</b>g</span><span>지 <b>${r0(m.f)}</b>g</span></div></div>`};
-  $('#mealList').innerHTML=(meals[today]?'':'<p class="mut" style="margin-top:12px">오늘은 이 학교 급식이 없어요.</p>')+(up.length?up.map(card).join(''):'<p class="mut">다가오는 급식 정보가 아직 없어요.</p>')+(past.length?`<details style="margin-top:10px"><summary class="mut" style="cursor:pointer;min-height:44px;display:flex;align-items:center">지난 급식 ${past.length}일</summary>${past.map(card).join('')}</details>`:'');
+    const tag=m.kind&&m.kind!=='중식'?`<span class="mut" style="font-size:12.5px;font-weight:600;margin-left:6px">${esc(m.kind)}</span>`:'';
+    return `<div class="meal${k===today?' today':''}"><div class="hd"><span class="d">${d.getMonth()+1}월 ${d.getDate()}일 (${WK[d.getDay()]})${k===today?' · 오늘':''}${tag}</span><span class="kc num">${r0(m.k)} kcal</span></div><ul>${dishes(m.m).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="mini num"><span>탄수화물 <b>${r0(m.c)}</b>g</span><span>단백질 <b>${r0(m.p)}</b>g</span><span>지방 <b>${r0(m.f)}</b>g</span></div></div>`};
+  $('#schNote').textContent=MEALNOTE||'나이스(NEIS) 교육정보 개방 포털에 학교가 올린 급식 정보를 그대로 불러와요.';
+  if(!ks.length&&mealBusy){$('#mealList').innerHTML='<p class="mut" style="margin-top:14px">급식을 불러오는 중…</p>';return}
+  $('#mealList').innerHTML=(up.length?up.map(card).join(''):'<p class="mut" style="margin-top:14px">오늘과 다가오는 급식 정보가 아직 없어요. 방학이거나 학교가 아직 올리지 않았을 수 있어요.</p>')
+    +(past.length?`<details style="margin-top:10px"><summary class="mut" style="cursor:pointer;min-height:44px;display:flex;align-items:center">지난 급식 ${past.length}일</summary>${past.map(card).join('')}</details>`:'');
 }
-$('#schTabs').onclick=e=>{const b=e.target.closest('button');if(b){mealTab=b.dataset.s;renderMeals()}};
+async function searchSchools(q,out){
+  if(!q){out.innerHTML='<p class="mut" style="margin-top:8px">학교 이름을 넣어 주세요. (예: 덕풍중)</p>';return}
+  out.innerHTML='<p class="mut" style="margin-top:8px">학교를 찾는 중…</p>';
+  try{
+    const u='https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=40&SCHUL_NM='+encodeURIComponent(q);
+    const res=await fetch(u,{cache:'no-store'});
+    if(!res.ok)throw new Error('http '+res.status);
+    const j=await res.json();
+    const rows=(j.schoolInfo&&j.schoolInfo[1]&&j.schoolInfo[1].row)||[];
+    out._rows=rows;
+    out.innerHTML=rows.length?rows.map((r,i)=>`<button class="schHit" data-sch="${i}"><span style="flex:1;min-width:0"><b>${esc(r.SCHUL_NM)}</b><span class="s">${esc([r.SCHUL_KND_SC_NM,r.ATPT_OFCDC_SC_NM,r.ORG_RDNMA].filter(Boolean).join(' · '))}</span></span><span class="go">선택</span></button>`).join('')
+      :'<p class="mut" style="margin-top:8px">‘'+esc(q)+'’로 찾은 학교가 없어요. 이름을 줄여서 다시 찾아보세요. (예: 덕풍중)</p>';
+  }catch(e){
+    out.innerHTML='<p class="mut" style="margin-top:8px">학교를 검색하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</p>';
+  }
+}
+function pickSchool(r){
+  if(!r)return;
+  S.school={name:r.SCHUL_NM,atpt:r.ATPT_OFCDC_SC_CODE,code:r.SD_SCHUL_CODE,office:r.ATPT_OFCDC_SC_NM||'',addr:r.ORG_RDNMA||'',knd:r.SCHUL_KND_SC_NM||''};
+  put();MEAL={};MEALNOTE='';
+  ['#schHits','#obSchHits'].forEach(x=>{const el=$(x);if(el){el.innerHTML='';el._rows=[]}});
+  ['#schQ','#obSchQ'].forEach(x=>{const el=$(x);if(el)el.value=''});
+  syncSchoolUI();renderMeals();renderToday();renderMe();loadMeals();
+  toastMsg(r.SCHUL_NM+' 급식을 불러올게요.');
+}
+const pickFrom=e=>{const b=e.target.closest('[data-sch]');if(!b)return;const rows=e.currentTarget._rows||[];pickSchool(rows[+b.dataset.sch])};
+$('#schFind').onclick=()=>searchSchools($('#schQ').value.trim(),$('#schHits'));
+$('#obSchFind').onclick=()=>searchSchools($('#obSchQ').value.trim(),$('#obSchHits'));
+[['#schQ','#schFind'],['#obSchQ','#obSchFind']].forEach(([i,b])=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$(b).click()}}));
+$('#schHits').addEventListener('click',pickFrom);$('#obSchHits').addEventListener('click',pickFrom);
+$('#schReload').onclick=()=>{MEALNOTE='';loadMeals();toastMsg('급식을 다시 불러와요.')};
+$('#schNow').addEventListener('click',e=>{if(e.target.closest('#schChange')){const q=$('#schQ');q.scrollIntoView({block:'center',behavior:'smooth'});q.focus()}});
+$('#meSchRow').addEventListener('click',e=>{if(e.target.closest('#meSchBtn')){location.hash='meal';show('meal');setTimeout(()=>{const q=$('#schQ');q.scrollIntoView({block:'center'});q.focus()},60)}});
 
 /* ---------- 인바디 ---------- */
 function renderIB(){
   const L=[...S.inbody].sort((a,b)=>a.date<b.date?-1:1),n=L[L.length-1],p=L[L.length-2];
-  const dl=(k,inv)=>{if(!p||n[k]==null||p[k]==null)return'';const d=n[k]-p[k];if(Math.abs(d)<.05)return'<span class="dl mut">변화 없음</span>';const good=inv?d<0:d>0;return`<span class="dl" style="color:${good?'#1a9e5a':'#d63b2a'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)}</span>`};
+  const dl=(k,inv)=>{if(!p||n[k]==null||p[k]==null)return'';const d=n[k]-p[k];if(Math.abs(d)<.05)return'<span class="dl mut">변화 없음</span>';const good=inv?d<0:d>0;return`<span class="dl" style="color:${good?'#00C471':'#F43F5E'}">${d>0?'▲':'▼'} ${Math.abs(d).toFixed(1)}</span>`};
   $('#ibNow').innerHTML=n?`<p class="mut" style="margin:0 0 8px">${esc(n.date)} 측정${p?' · 지난번과 비교':''}</p><div class="ib">
    <div class="s"><div class="u">체중</div><div class="v num">${esc(n.weight??'-')}<span class="u"> kg</span></div>${dl('weight')}</div>
    <div class="s"><div class="u">골격근량</div><div class="v num">${esc(n.smm??'-')}<span class="u"> kg</span></div>${dl('smm')}</div>
@@ -634,6 +784,7 @@ function renderMe(){
   renderPlanEdit();
   const g={cut:`유지 칼로리의 ${Math.round(t.floor*100)}%`,keep:'유지 칼로리 그대로',bulk:'유지 칼로리 + 300kcal'}[p.goal];
   $('#pK').value=p.kcal||'';renderTimes('#meMeals');
+  $('#meSchRow').hidden=p.kind==='adult';syncSchoolUI();
   $('#tgtWhy').textContent=(t.custom?`직접 정한 목표 ${t.kcal}kcal (추천은 ${t.rec}kcal). `:'')+`기초대사량 ${t.bmr}kcal(${t.how}) × 운동량 = 유지 칼로리 ${t.tdee}kcal. 목표는 ${g}. 단백질은 체중 1kg당 ${t.pk}g, 지방은 칼로리의 25%, 나머지는 탄수화물이에요.`;
 }
 $('#redo').onclick=()=>obOpen();
@@ -667,6 +818,7 @@ setInterval(tick,20000);$('#toast').onclick=()=>$('#toast').hidden=true;
 /* ---------- 처음 설정 ---------- */
 let obI=0;
 function obShow(){[0,1,2,3].forEach(i=>$('#ob'+i).hidden=i!==obI);$('#obStep').textContent=(obI+1)+' / 4';$('#obBack').style.visibility=obI>0?'visible':'hidden';
+  $('#obSchBox').hidden=S.profile.kind!=='student';syncSchoolUI();
   document.querySelectorAll('#obKind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.profile.kind));$('#obNext').textContent=obI===3?'시작하기':'다음';
   if(obI===2){const t=targets();$('#obRec').textContent=t.rec.toLocaleString()+' kcal';$('#oK').value=S.profile.kcal||t.rec;obWarn()}
   if(obI===3)renderTimes('#obMeals')}
@@ -734,7 +886,7 @@ $('#todayChips').addEventListener('click',e=>{const b=e.target.closest('[data-go
 /* ---------- 캘린더 ---------- */
 let calBase=new Date();calBase.setDate(1);let calSel=ymd(new Date());
 const weekGoal=a=>a>=1.9?6:a>=1.725?5:a>=1.55?4:2;
-const DC={good:'#1a9e5a',near:'#f2a900',bad:'#d63b2a'},DN={good:'지킴',near:'조금 벗어남',bad:'많이 벗어남',none:'기록 없음'};
+const DC={good:'#00C471',near:'#F59E0B',bad:'#F43F5E'},DN={good:'지킴',near:'조금 벗어남',bad:'많이 벗어남',none:'기록 없음'};
 function dietOf(k,t){const fs=S.foods.filter(f=>f.date===k);if(!fs.length)return{s:'none',k:0,p:0};
   const K=fs.reduce((a,f)=>a+(+f.kcal||0),0),P=fs.reduce((a,f)=>a+(+f.p||0),0),r=K/t.kcal;
   return{s:r>=.9&&r<=1.1&&P>=t.p*.8?'good':r>=.8&&r<=1.2?'near':'bad',k:K,p:P}}
@@ -748,9 +900,9 @@ function renderCal(){
   const dp=logged.length?Math.round(good/logged.length*100):0,rp=el?Math.round(logged.length/el*100):0;
   $('#calTitle').textContent=`${y}년 ${m+1}월`;
   $('#calStat').innerHTML=`<div><div class="mut">운동 달성률</div><div class="big num" style="color:var(--p)">${wp}<span style="font-size:18px">%</span></div><div class="tr"><i style="width:${wp}%;background:var(--p)"></i></div><div class="mut">${worked}일 운동 · 목표 ${goal}일 (주 ${weekGoal(+S.profile.act)}회)</div></div>
-  <div><div class="mut">식단 지킨 비율</div><div class="big num" style="color:#1a9e5a">${dp}<span style="font-size:18px">%</span></div><div class="tr"><i style="width:${dp}%;background:#1a9e5a"></i></div><div class="mut">기록한 ${logged.length}일 중 ${good}일 · 기록률 ${rp}%</div></div>`;
+  <div><div class="mut">식단 지킨 비율</div><div class="big num" style="color:#00C471">${dp}<span style="font-size:18px">%</span></div><div class="tr"><i style="width:${dp}%;background:#00C471"></i></div><div class="mut">기록한 ${logged.length}일 중 ${good}일 · 기록률 ${rp}%</div></div>`;
   const first=new Date(y,m,1).getDay(),today=ymd(now);
-  $('#calGrid').innerHTML=[...WK].map((w,i)=>`<div class="h"${i===0?' style="color:#d63b2a"':''}>${w}</div>`).join('')+'<div></div>'.repeat(first)+keys.map(k=>{const d=dietOf(k,t),w=S.workouts[k];
+  $('#calGrid').innerHTML=[...WK].map((w,i)=>`<div class="h"${i===0?' style="color:#F43F5E"':''}>${w}</div>`).join('')+'<div></div>'.repeat(first)+keys.map(k=>{const d=dietOf(k,t),w=S.workouts[k];
     return `<button data-day="${k}" class="${k===calSel?'sel ':''}${k===today?'tdy':''}" style="${d.s!=='none'?`background:${DC[d.s]}22`:''}"><span class="d">${+k.slice(8)}</span>${d.s!=='none'?`<span class="dot" style="background:${DC[d.s]}"></span>`:''}${w?`<span class="w" style="${didWork(w)?'':'color:var(--mut)'}">${esc(pname(w))}</span>`:''}</button>`}).join('');
   const sd=calSel&&calSel.slice(0,7)===keys[0].slice(0,7)?calSel:null;
   $('#calDay').hidden=!sd;
@@ -797,7 +949,7 @@ function renderFolders(){
     +'<button class="chip" data-newset="1">+ 새 식단 폴더</button>';
   $('#folderBar').innerHTML=`<div class="row" style="flex-wrap:wrap"><input id="setName" value="${esc(vs.name)}" aria-label="폴더 이름" style="flex:2 1 160px" maxlength="20">
     ${vs.id===act.id?'<span class="mut" style="flex:1 1 140px">★ 지금 쓰는 식단</span>':'<button class="btn acc" id="setUse" style="flex:1 1 140px">이 식단 쓰기</button>'}</div>
-    <div class="row" style="margin-top:8px"><button class="btn ghost" id="setCopy">복사해서 새로 만들기</button>${S.planSets.length>1?`<button class="btn ghost" id="setDel" style="${delArm?'background:#d63b2a;color:#fff;border-color:#d63b2a':''}">${delArm?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`:''}</div>`;
+    <div class="row" style="margin-top:8px"><button class="btn ghost" id="setCopy">복사해서 새로 만들기</button>${S.planSets.length>1?`<button class="btn ghost" id="setDel" style="${delArm?'background:#F43F5E;color:#fff;border-color:#F43F5E':''}">${delArm?'한 번 더 누르면 삭제':'폴더 삭제'}</button>`:''}</div>`;
   if(typing!=null){const i=$('#setName');i.value=typing;i.focus()}
 }
 function newSet(name,plans){const id='s'+Date.now();S.planSets.push({id,name,plans:JSON.parse(JSON.stringify(plans||{}))});planView=id;delArm=false;saveExtra('p');renderPlanEdit();requestAnimationFrame(()=>{const i=$('#setName');i.focus();i.select()})}
@@ -823,7 +975,7 @@ function addPlanItem(box){
   const f=foodByName(n)||searchFoods(n,1)[0];
   let err=box.querySelector('.perr');
   if(!f){
-    if(!err){err=document.createElement('p');err.className='perr mut';err.style.cssText='margin:4px 0 0;color:#d63b2a';box.appendChild(err)}
+    if(!err){err=document.createElement('p');err.className='perr mut';err.style.cssText='margin:4px 0 0;color:#F43F5E';box.appendChild(err)}
     err.textContent=`'${n}'는 음식 목록에 없어요. 조금 다르게 적어 보세요.`;
     return;
   }
@@ -864,6 +1016,8 @@ document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function renderAll(){renderToday();renderNext();renderMeals();renderIB();renderMe()}
 renderAll();applyKind();show(location.hash.slice(1));
+syncSchoolUI();
+if(S.school)loadMeals();
 let obTimer=setTimeout(()=>{if(!S.profile.setup)obOpen()},1500);
 }
 </script>
