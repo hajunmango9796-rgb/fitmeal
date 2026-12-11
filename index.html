@@ -483,7 +483,7 @@ function renderToday(){
   const m=mealOn(ymd(cur).replace(/-/g,''));
   const adult=S.profile.kind==='adult';
   $('#addLunch').hidden=adult;document.querySelector('.acts').style.gridTemplateColumns=adult?'repeat(2,minmax(0,1fr))':'';
-  $('#addLunch').disabled=false;$('#addLunch').style.opacity=(S.school&&m)?1:.5;
+  $('#addLunch').disabled=false;$('#addLunch').style.opacity=1;
   renderChips();renderPlanToday();
 }
 $('#foodList').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;S.foods=S.foods.filter(f=>f.id!==id);del();renderToday()});
@@ -619,23 +619,28 @@ function parseMealRow(r){
     k:isNaN(cal)?0:cal,c:g('탄수화물'),p:g('단백질'),f:g('지방')};
 }
 async function fetchMeals(s){
-  const from=ymd(new Date(Date.now()-21*864e5)).replace(/-/g,'');
-  const to=ymd(new Date(Date.now()+35*864e5)).replace(/-/g,'');
-  const out={};
-  for(let page=1;page<=3;page++){
+  const from=ymd(new Date(Date.now()-14*864e5)).replace(/-/g,'');
+  const to=ymd(new Date(Date.now()+28*864e5)).replace(/-/g,'');
+  const out={};let total=0,got=0;
+  // 나이스 급식 API는 한 번에 몇 줄씩만 돌려줘서 pIndex를 넘겨 가며 받아요
+  for(let page=1;page<=24;page++){
     const u='https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex='+page+'&pSize=100'
       +'&ATPT_OFCDC_SC_CODE='+encodeURIComponent(s.atpt)+'&SD_SCHUL_CODE='+encodeURIComponent(s.code)
       +'&MLSV_FROM_YMD='+from+'&MLSV_TO_YMD='+to;
     const res=await fetch(u,{cache:'no-store'});
     if(!res.ok)throw new Error('http '+res.status);
     const j=await res.json();
-    const rows=(j.mealServiceDietInfo&&j.mealServiceDietInfo[1]&&j.mealServiceDietInfo[1].row)||[];
+    const info=j.mealServiceDietInfo;
+    if(!info||!info[1])break;
+    if(!total)total=+(info[0].head[0].list_total_count||0);
+    const rows=info[1].row||[];
     if(!rows.length)break;
     rows.forEach(r=>{const m=parseMealRow(r);if(!m.d)return;
       const had=out[m.d];
       // 하루에 급식이 둘이면 중식을 먼저 보여 줘요
       if(!had||(m.mealCode==='2'&&had.mealCode!=='2'))out[m.d]=m});
-    if(rows.length<100)break;
+    got+=rows.length;
+    if(got>=total)break;
   }
   return out;
 }
@@ -681,13 +686,24 @@ async function searchSchools(q,out){
   if(!q){out.innerHTML='<p class="mut" style="margin-top:8px">학교 이름을 넣어 주세요. (예: 덕풍중)</p>';return}
   out.innerHTML='<p class="mut" style="margin-top:8px">학교를 찾는 중…</p>';
   try{
-    const u='https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex=1&pSize=40&SCHUL_NM='+encodeURIComponent(q);
-    const res=await fetch(u,{cache:'no-store'});
-    if(!res.ok)throw new Error('http '+res.status);
-    const j=await res.json();
-    const rows=(j.schoolInfo&&j.schoolInfo[1]&&j.schoolInfo[1].row)||[];
+    const rows=[];let total=0;
+    // 나이스 학교 검색도 한 번에 몇 곳씩만 돌려줘서 pIndex를 넘겨 가며 받아요
+    for(let page=1;page<=4;page++){
+      const u='https://open.neis.go.kr/hub/schoolInfo?Type=json&pIndex='+page+'&pSize=100&SCHUL_NM='+encodeURIComponent(q);
+      const res=await fetch(u,{cache:'no-store'});
+      if(!res.ok)throw new Error('http '+res.status);
+      const j=await res.json();
+      const info=j.schoolInfo;
+      if(!info||!info[1])break;
+      if(!total)total=+(info[0].head[0].list_total_count||0);
+      const rs=info[1].row||[];
+      if(!rs.length)break;
+      rs.forEach(r=>rows.push(r));
+      if(rows.length>=total)break;
+    }
     out._rows=rows;
     out.innerHTML=rows.length?rows.map((r,i)=>`<button class="schHit" data-sch="${i}"><span style="flex:1;min-width:0"><b>${esc(r.SCHUL_NM)}</b><span class="s">${esc([r.SCHUL_KND_SC_NM,r.ATPT_OFCDC_SC_NM,r.ORG_RDNMA].filter(Boolean).join(' · '))}</span></span><span class="go">선택</span></button>`).join('')
+      +(total>rows.length?`<p class="mut" style="margin:8px 0 0">‘${esc(q)}’로 찾은 학교가 ${total}곳이에요. 위에 없으면 이름을 더 자세히 넣어 보세요.</p>`:'')
       :'<p class="mut" style="margin-top:8px">‘'+esc(q)+'’로 찾은 학교가 없어요. 이름을 줄여서 다시 찾아보세요. (예: 덕풍중)</p>';
   }catch(e){
     out.innerHTML='<p class="mut" style="margin-top:8px">학교를 검색하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</p>';
