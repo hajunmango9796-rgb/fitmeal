@@ -71,6 +71,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .bar .tr i{display:block;height:100%;border-radius:999px;transition:width .5s}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .acts .btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;font-size:13.5px;border-radius:18px;min-height:76px}
+.acts .btn:not(.acc){background:var(--soft);color:var(--ink)}
+.acts .btn.ghost{background:var(--soft);border:0}
 .acts .btn.acc{box-shadow:0 6px 16px var(--acc-soft)}
 .acts svg{width:24px;height:24px}
 .food{display:flex;gap:10px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
@@ -160,7 +162,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
     <div class="row" style="align-items:center"><h2 style="font-size:24px;flex:1">급식</h2><button class="btn ghost" id="schReload" style="flex:none;min-height:40px;padding:0 14px;font-size:14px">새로고침</button></div>
     <div class="schNow" id="schNow"></div>
     <label for="schQ" style="margin-top:14px">학교 찾기</label>
-    <div class="row"><input id="schQ" placeholder="예: 하남 덕풍중, 풍산고" autocomplete="off" style="flex:3 1 160px"><button class="btn" id="schFind" style="flex:none">검색</button></div>
+    <div class="row"><input id="schQ" placeholder="예: 하남 덕풍중, 풍산고" autocomplete="off" style="flex:3 1 160px"><button class="btn acc" id="schFind" style="flex:none">검색</button></div>
     <div id="schHits"></div>
     <p class="mut" id="schNote" style="margin:10px 0 0"></p>
     <div id="mealList"></div>
@@ -303,7 +305,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
   <div class="card"><p class="mut" id="obStep">1 / 4</p>
   <div id="ob0"><h1>반가워요!</h1><p class="mut">학생이면 학교 급식 메뉴와 칼로리를 보여줘요. 성인이면 먹은 음식만 기록하면 돼요.</p><div class="goal" id="obKind" style="grid-template-columns:1fr 1fr"><button data-k="student">학생 (급식)</button><button data-k="adult">성인 (직접 입력)</button></div>
     <div id="obSchBox" hidden><label for="obSchQ" style="margin-top:18px">다니는 학교</label>
-      <div class="row"><input id="obSchQ" placeholder="예: 하남 덕풍중, 풍산고" autocomplete="off" style="flex:3 1 160px"><button class="btn ghost" id="obSchFind" style="flex:none">찾기</button></div>
+      <div class="row"><input id="obSchQ" placeholder="예: 하남 덕풍중, 풍산고" autocomplete="off" style="flex:3 1 160px"><button class="btn acc" id="obSchFind" style="flex:none">찾기</button></div>
       <div id="obSchHits"></div>
       <p class="mut" id="obSchNow" style="margin:10px 0 0"></p></div></div>
   <div id="ob1" hidden><h1>무엇이 목표예요?</h1><div class="goal" id="obGoal"><button data-g="cut">체지방 감량</button><button data-g="keep">유지·린매스업</button><button data-g="bulk">벌크업</button></div>
@@ -705,19 +707,19 @@ async function searchSchools(q,out){
     // 인증키 없이 부르면 한 번에 다섯 곳까지만 나와서,
     // 여러 단어로 찾았을 때는 단어별로도 찾아 합칩니다. (예: 하남 덕풍중 → 덕풍중)
     const toks=q.split(/\s+/).filter(Boolean);
-    const terms=[q];
-    if(toks.length>1)toks.forEach(w=>{if(!terms.includes(w))terms.push(w)});
+    const terms=[...new Set([q,...toks])].slice(0,4);
     const seen=new Map();let total=0;
-    for(const term of terms.slice(0,4)){
-      const r=await schoolQuery(term);
-      total=Math.max(total,r.total);
+    for(let i=0;i<terms.length;i++){
+      const r=await schoolQuery(terms[i]);
+      if(!i)total=r.total;
       r.rows.forEach(x=>{const k=x.ATPT_OFCDC_SC_CODE+'|'+x.SD_SCHUL_CODE;if(!seen.has(k))seen.set(k,x)});
-      if(total&&seen.size>=Math.min(total,5))break;
     }
     const rows=[...seen.values()];
+    const score=r=>toks.filter(t=>(r.SCHUL_NM+' '+(r.ORG_RDNMA||'')+' '+(r.ATPT_OFCDC_SC_NM||'')).includes(t)).length;
+    if(toks.length>1)rows.sort((a,b)=>score(b)-score(a)||a.SCHUL_NM.length-b.SCHUL_NM.length||a.SCHUL_NM.localeCompare(b.SCHUL_NM));
     out._rows=rows;
     out.innerHTML=rows.length?rows.map((r,i)=>`<button class="schHit" data-sch="${i}"><span style="flex:1;min-width:0"><b>${esc(r.SCHUL_NM)}</b><span class="s">${esc([r.SCHUL_KND_SC_NM,r.ATPT_OFCDC_SC_NM,r.ORG_RDNMA].filter(Boolean).join(' · '))}</span></span><span class="go">선택</span></button>`).join('')
-      +(total>rows.length?`<p class="mut" style="margin:8px 0 0">‘${esc(q)}’로 찾은 학교가 ${total}곳이에요. 목록에 없으면 이름을 더 자세히 넣어 보세요. (예: 덕풍중)</p>`:'')
+      +(toks.length===1&&total>rows.length?`<p class="mut" style="margin:8px 0 0">‘${esc(q)}’로 찾은 학교가 ${total}곳이에요. 목록에 없으면 이름을 더 자세히 넣어 보세요. (예: 덕풍중)</p>`:'')
       :'<p class="mut" style="margin-top:8px">‘'+esc(q)+'’로 찾은 학교가 없어요. 이름을 줄이거나 더 자세히 넣어 보세요. (예: 하남 덕풍중 → 덕풍중)</p>';
   }catch(e){
     out.innerHTML='<p class="mut" style="margin-top:8px">학교를 검색하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</p>';
