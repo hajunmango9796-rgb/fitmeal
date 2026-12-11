@@ -659,6 +659,7 @@ async function loadMeals(){
   if(!s){MEAL={};MEALNOTE='';renderMeals();renderToday();renderNext();return}
   if(mealBusy)return;mealBusy=true;
   const c=MC[s.code];if(c&&c.data)MEAL=c.data;
+  else if(!Object.keys(MEAL).length)MEALNOTE='나이스에서 급식을 불러오는 중이에요…';
   renderMeals();renderToday();
   let ok=false;
   try{
@@ -670,7 +671,7 @@ async function loadMeals(){
   }catch(e){}
   mealBusy=false;
   if(S.school&&S.school.code!==s.code){loadMeals();return}
-  if(!ok)MEALNOTE='나이스에 연결하지 못했어요. '+(Object.keys(MEAL).length?'휴대폰에 저장해 둔 급식 정보를 보여 드려요.':'인터넷 연결을 확인하고 위의 새로고침을 눌러 주세요.');
+  if(!ok)MEALNOTE='나이스에 연결하지 못했어요. '+(Object.keys(MEAL).length?'휴대폰에 저장해 둔 급식 정보를 보여 드려요.':sampleFor()?'저장해 둔 예시 급식을 보여 드리고 있어요. 인터넷 연결을 확인한 뒤 새로고침을 눌러 주세요.':'인터넷 연결을 확인하고 위의 새로고침을 눌러 주세요.');
   renderMeals();renderToday();renderNext();
 }
 function renderMeals(){
