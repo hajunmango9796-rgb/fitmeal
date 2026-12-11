@@ -1285,6 +1285,7 @@ $('#feed').addEventListener('click',e=>{
   if(b.dataset.csend){const k=b.dataset.csend;const inp=document.querySelector(`#feed .cin[data-key="${CSS.escape(k)}"]`);const text=(inp&&inp.value||'').trim().slice(0,200);
     if(!text){if(inp)inp.focus();return}
     const nick=cmNick();if(!nick)return;
+    if(inp)inp.value='';
     (CM.cmts[k]=CM.cmts[k]||[]).push({id:'c'+Date.now(),nick,text,at:Date.now(),mine:true});
     cmOpen.add(k);cmSave();renderComm();return}
   if(b.dataset.cdel){const id=b.dataset.cdel,pid=b.dataset.post;CM.cmts[pid]=(CM.cmts[pid]||[]).filter(c=>c.id!==id);cmSave();renderComm();return}
