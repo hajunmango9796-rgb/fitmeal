@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>개인정보처리방침 · 핏밀</title>
-<meta name="description" content="핏밀(Fitmeal) 개인정보처리방침 — 수집 항목, 처리 위탁, 보관·파기, 이용자 권리 안내">
+<meta name="description" content="핏밀(Fitmeal) 개인정보처리방침 — 보관하는 정보, 외부 서비스, 보관·파기, 탈퇴, 이용자 권리">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -47,6 +47,8 @@ strong{font-weight:700}
 .tbl td:first-child{font-weight:600}
 .notice{display:flex;gap:10px;align-items:flex-start;border-left:3px solid #00C471;background:rgba(0,196,113,.06);border-radius:0 12px 12px 0;padding:13px 15px;margin:14px 0;font-size:14.5px;color:#3E4650}
 .notice .ic{flex:0 0 auto;color:#00A862;font-weight:800}
+.notice.warn{border-left-color:#F59E0B;background:rgba(245,158,11,.08)}
+.notice.warn .ic{color:#B45309}
 .mut{color:#6B7684}
 .small{font-size:13.5px}
 .toc{border:1px solid #EEF1F4;border-radius:16px;padding:14px 18px;margin:22px 0}
@@ -66,6 +68,7 @@ footer p{margin:5px 0}
   .top-in{padding:12px 16px}
   .tbl th,.tbl td{padding:9px 8px;font-size:13.5px}
 }
+@media (max-width:520px){.tbl{display:block;overflow-x:auto}}
 @media print{header.top{position:static}.top-nav{display:none}}
 </style>
 </head>
@@ -83,7 +86,7 @@ footer p{margin:5px 0}
 
 <main class="wrap">
   <h1>개인정보처리방침</h1>
-  <p class="lead"><strong>핏밀(Fitmeal)</strong>은 이용자의 개인정보를 소중하게 생각하며, 관련 법령을 준수합니다.</p>
+  <p class="lead"><strong>핏밀(Fitmeal)</strong>은 서비스에 꼭 필요한 정보만 처리하고, 판매하거나 광고에 건강 정보를 쓰지 않습니다.</p>
   <div class="meta">
     <span class="chip">서비스명 · 핏밀(Fitmeal)</span>
     <span class="chip">시행일 · 2026년 12월 12일</span>
@@ -93,153 +96,120 @@ footer p{margin:5px 0}
   <div class="toc">
     <p>차례</p>
     <ol>
-      <li><a href="#s1">수집·이용하는 개인정보 항목</a></li>
-      <li><a href="#s2">외부 연동 및 처리 위탁</a></li>
-      <li><a href="#s3">보관 기간 및 파기</a></li>
-      <li><a href="#s4">이용자의 권리와 행사 방법</a></li>
-      <li><a href="#s5">만 14세 미만 아동의 이용</a></li>
-      <li><a href="#s6">개인정보의 안전성 확보 조치</a></li>
-      <li><a href="#s7">방침의 변경</a></li>
-      <li><a href="#s8">문의처</a></li>
+      <li><a href="#s1">서버에 보관하는 정보</a></li>
+      <li><a href="#s2">기기 안에만 저장하는 정보</a></li>
+      <li><a href="#s3">기능을 쓸 때 잠깐 보내는 정보</a></li>
+      <li><a href="#s4">외부 서비스(처리 위탁)</a></li>
+      <li><a href="#s5">애플 건강(HealthKit) 데이터</a></li>
+      <li><a href="#s6">보관 기간과 파기, 회원 탈퇴</a></li>
+      <li><a href="#s7">만 14세 미만 이용자</a></li>
+      <li><a href="#s8">이용자의 권리</a></li>
+      <li><a href="#s9">안전성 확보 조치</a></li>
+      <li><a href="#s10">방침의 변경과 문의처</a></li>
     </ol>
   </div>
 
-  <p>핏밀(이하 “서비스”)은 식단·급식·운동 기록과 AI 코치 기능을 제공하기 위해 아래와 같이 최소한의 개인정보를 수집·이용합니다. 수집하지 않는 정보는 요구하지 않으며, 아래 목적 외로 사용하지 않습니다.</p>
-
-  <h2 id="s1"><span class="n">1.</span>수집·이용하는 개인정보 항목</h2>
-
+  <h2 id="s1"><span class="n">1.</span>서버에 보관하는 정보</h2>
   <table class="tbl">
-    <thead>
-      <tr><th>구분</th><th>수집 항목</th><th>이용 목적</th></tr>
-    </thead>
+    <thead><tr><th>구분</th><th>항목</th><th>이용 목적</th></tr></thead>
     <tbody>
-      <tr>
-        <td>계정 정보</td>
-        <td>이메일 주소, 암호화된 비밀번호</td>
-        <td>회원가입·로그인, 계정 관리, 기기 간 기록 동기화</td>
-      </tr>
-      <tr>
-        <td>건강·활동 기록</td>
-        <td>식단 기록, 학교 급식 조회 기록, 운동 기록, 인바디(체성분) 기록</td>
-        <td>식단·운동 관리 화면 제공, 칼로리·영양 계산, 성장 추이 표시</td>
-      </tr>
-      <tr>
-        <td>음식 사진</td>
-        <td>이용자가 촬영·선택한 음식 사진 이미지</td>
-        <td>AI 칼로리·영양 분석 요청 처리</td>
-      </tr>
-      <tr>
-        <td>광고 식별자</td>
-        <td>광고 식별자(IDFA / GAID), 기기·앱 정보</td>
-        <td>Google AdMob 광고 게재 및 부정 노출 방지</td>
-      </tr>
-      <tr>
-        <td>구독 상태</td>
-        <td>구독 상품, 구독·갱신·해지 여부, 영수증 정보</td>
-        <td>유료 구독(PRO) 권한 확인 및 복원</td>
-      </tr>
+      <tr><td>계정</td><td>이메일 주소, 암호화된 비밀번호(이메일 가입 시), 로그인 방식(이메일·Apple·Google), 계정 번호, 가입일, 이메일 인증 여부</td><td>회원가입·로그인, 계정 관리, 비밀번호 재설정</td></tr>
+      <tr><td>이용 권한</td><td>요금제(무료·PRO), PRO 이용 기간, 친구 추천 코드와 추천 기록</td><td>PRO 기능 제공, 친구 추천 혜택 지급</td></tr>
+      <tr><td>커뮤니티</td><td>닉네임, 글·댓글 내용, 함께 올린 운동 요약, 좋아요, 신고·차단 기록</td><td>커뮤니티 운영, 부적절한 글 신고 처리와 이용 제한</td></tr>
+      <tr><td>1:1 문의</td><td>문의 제목·내용, 답변, 이메일 주소</td><td>문의 접수와 답변</td></tr>
+      <tr><td>보호자 동의</td><td>보호자 이메일, 보호자 이름, 동의 일시</td><td>만 14세 미만 이용자의 법정대리인 동의 확인</td></tr>
+      <tr><td>사용 횟수·통계</td><td>무작위 기기 번호, 계정 번호, 접속 IP 주소, 날짜별 이용 여부</td><td>AI 무료 횟수 계산, 부정 이용 방지, 이용자 수 통계(개인을 알아볼 수 없는 숫자로만 집계)</td></tr>
+    </tbody>
+  </table>
+  <p class="small mut">핏밀은 이름, 전화번호, 주소, 주민등록번호를 받지 않습니다.</p>
+
+  <h2 id="s2"><span class="n">2.</span>기기 안에만 저장하는 정보</h2>
+  <div class="card">
+    <p style="margin-top:0">아래 기록은 <strong>이용자의 휴대폰 안에만</strong> 저장되며 서버로 올리지 않습니다. 앱을 삭제하면 함께 삭제되고, 운영자는 복구할 수 없습니다.</p>
+    <ul>
+      <li>목표, 성별, 나이, 키, 체중, 활동량, 목표 칼로리</li>
+      <li>식단 기록, 식단 계획, 물 섭취, 운동 기록과 루틴</li>
+      <li>인바디(체성분) 기록, 대회 일정, 선택한 학교</li>
+    </ul>
+  </div>
+
+  <h2 id="s3"><span class="n">3.</span>기능을 쓸 때 잠깐 보내는 정보</h2>
+  <table class="tbl">
+    <thead><tr><th>기능</th><th>보내는 정보</th><th>처리</th></tr></thead>
+    <tbody>
+      <tr><td>사진 칼로리 분석</td><td>음식·영양성분표 사진</td><td>AI 분석 후 바로 폐기, 저장하지 않음</td></tr>
+      <tr><td>음식 이름으로 계산</td><td>음식 이름, 무게</td><td>영양 DB 또는 AI로 계산 후 폐기</td></tr>
+      <tr><td>인바디 결과지 읽기·분석</td><td>결과지 사진, 최근 인바디 수치, 성별·나이·키·목표</td><td>분석 후 바로 폐기</td></tr>
+      <tr><td>급식 보기</td><td>학교 이름 검색어, 학교 코드, 날짜</td><td>나이스(NEIS)에서 급식을 불러옴</td></tr>
+      <tr><td>바코드 찾기</td><td>바코드 숫자</td><td>식품 영양 정보를 불러옴</td></tr>
+      <tr><td>운동 영상</td><td>운동 종류 검색어</td><td>YouTube에서 영상을 불러옴</td></tr>
     </tbody>
   </table>
 
-  <div class="card">
-    <h3>기록 데이터는 기기 안에 저장됩니다</h3>
-    <p>식단·급식·운동·인바디 기록은 기본적으로 <strong>이용자의 기기 내 로컬 저장소</strong>에 보관됩니다. 앱을 삭제하거나 기기 저장 공간을 초기화하면 해당 기록도 함께 삭제되며, 이 경우 서비스는 삭제된 기록을 복구할 수 없습니다.</p>
-  </div>
-
-  <div class="card">
-    <h3>음식 사진은 분석 후 보관하지 않습니다</h3>
-    <p>이용자가 AI 칼로리 분석을 요청한 경우에만 음식 사진이 분석 API로 전송되며, <strong>분석 결과를 반환한 뒤 서버에 저장하지 않고 즉시 파기</strong>합니다. 분석 결과(음식명·칼로리 등)는 기기에 기록으로 남으며, 이용자가 직접 삭제할 수 있습니다.</p>
-  </div>
-
-  <p class="small mut">카메라·사진 접근 권한은 음식 사진 촬영·선택 시에만 사용되며, 이용자가 허용한 범위 안에서만 동작합니다. 권한을 허용하지 않아도 사진 분석을 제외한 나머지 기능은 이용할 수 있습니다.</p>
-
-  <h2 id="s2"><span class="n">2.</span>외부 연동 및 처리 위탁</h2>
-  <p>서비스는 아래 외부 서비스를 이용해 기능을 제공하며, 필요한 최소한의 정보만 전달합니다.</p>
-
+  <h2 id="s4"><span class="n">4.</span>외부 서비스(처리 위탁)</h2>
   <table class="tbl">
-    <thead>
-      <tr><th>연동 서비스</th><th>전달되는 정보</th><th>이용 목적</th></tr>
-    </thead>
+    <thead><tr><th>서비스</th><th>하는 일</th><th>받는 정보</th></tr></thead>
     <tbody>
-      <tr>
-        <td>Cloudflare</td>
-        <td>이메일, 인증 토큰, 문의 내용</td>
-        <td>로그인 인증 서버 운영, 문의 접수 처리</td>
-      </tr>
-      <tr>
-        <td>AI 분석 API</td>
-        <td>음식 사진, 이용자가 입력한 식사·운동 관련 텍스트</td>
-        <td>음식 칼로리·영양 분석, AI 코치 응답 생성</td>
-      </tr>
-      <tr>
-        <td>Google AdMob</td>
-        <td>광고 식별자, 기기·앱 정보</td>
-        <td>맞춤·비맞춤 광고 게재</td>
-      </tr>
-      <tr>
-        <td>Apple App Store / Google Play</td>
-        <td>결제·구독 영수증 정보</td>
-        <td>인앱 결제 처리, 구독 상태 확인</td>
-      </tr>
-      <tr>
-        <td>RevenueCat</td>
-        <td>구독 상태, 앱 사용자 식별자</td>
-        <td>구독 권한 관리 및 복원</td>
-      </tr>
-      <tr>
-        <td>나이스 교육정보 개방포털</td>
-        <td>학교명, 교육청·학교 코드</td>
-        <td>학교 급식 식단 조회</td>
-      </tr>
+      <tr><td>Cloudflare</td><td>핏밀 서버 운영과 데이터 보관</td><td>1번 표의 정보</td></tr>
+      <tr><td>Anthropic (Claude)</td><td>사진·음식·인바디 AI 분석</td><td>분석에 필요한 사진과 수치 (AI 학습에 쓰지 않는 API 정책)</td></tr>
+      <tr><td>Resend</td><td>인증 코드·비밀번호 재설정·보호자 동의 메일 발송</td><td>받는 사람 이메일, 메일 내용</td></tr>
+      <tr><td>Apple, Google</td><td>Apple·Google 계정 로그인</td><td>로그인에 동의한 이메일과 계정 식별값</td></tr>
+      <tr><td>Apple App Store, Google Play, RevenueCat</td><td>구독 결제와 이용 권한 확인</td><td>무작위 기기 번호, 구독 상태, 영수증 정보 (카드 정보는 스토어가 처리하며 핏밀은 받지 않음)</td></tr>
+      <tr><td>Google AdMob</td><td>무료 이용자에게 광고 표시</td><td>광고 표시에 필요한 기기·앱 정보. 핏밀은 <strong>비맞춤형 광고</strong>만 요청하며 식단·건강 정보는 보내지 않음</td></tr>
+      <tr><td>교육부 나이스, 식품의약품안전처, YouTube</td><td>급식, 식품 영양 정보, 운동 영상 제공</td><td>3번 표의 검색어·코드만</td></tr>
     </tbody>
   </table>
+  <p class="small mut">핏밀은 개인정보를 판매하지 않으며, 위 목적 밖으로 제3자에게 제공하지 않습니다. 법령에 따른 적법한 요청이 있는 경우에만 예외로 제공될 수 있습니다.</p>
 
-  <div class="notice">
-    <span class="ic">!</span>
-    <div>각 외부 서비스는 자체 개인정보처리방침에 따라 정보를 처리합니다. 자세한 내용은 Google, Apple, Cloudflare, RevenueCat의 공식 개인정보처리방침을 참고하시기 바랍니다.</div>
-  </div>
-
-  <p class="small mut">서비스는 개인정보를 판매하지 않으며, 위 목적과 무관한 제3자에게 제공하지 않습니다. 법령에 따라 수사기관 등이 적법한 절차로 요청하는 경우에만 예외적으로 제공될 수 있습니다.</p>
-
-  <h2 id="s3"><span class="n">3.</span>보관 기간 및 파기</h2>
+  <h2 id="s5"><span class="n">5.</span>애플 건강(HealthKit) 데이터</h2>
   <ul>
-    <li><strong>회원 탈퇴 시:</strong> 계정 정보와 서버에 보관된 정보를 <strong>지체 없이 파기</strong>합니다.</li>
-    <li><strong>이용자 요청 시:</strong> <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a>으로 삭제를 요청하면 확인 후 지체 없이 파기합니다.</li>
-    <li><strong>기기 내 기록:</strong> 앱 내 기록 삭제 기능 또는 앱 삭제 시 즉시 삭제됩니다.</li>
-    <li><strong>음식 사진:</strong> AI 분석 응답 반환 직후 파기하며 서버에 보관하지 않습니다.</li>
-    <li><strong>관련 법령에 따른 보관:</strong> 전자상거래법 등 법령이 정한 경우 해당 기간(예: 계약·대금 결제 기록 5년) 동안 보관한 뒤 파기합니다.</li>
-  </ul>
-  <p>파기 방법은 전자적 파일의 경우 복구할 수 없는 방법으로 삭제하며, 종이 문서의 경우 분쇄 또는 소각합니다.</p>
-
-  <h2 id="s4"><span class="n">4.</span>이용자의 권리와 행사 방법</h2>
-  <p>이용자는 언제든지 자신의 개인정보에 대해 다음 권리를 행사할 수 있습니다.</p>
-  <ul>
-    <li>개인정보 <strong>열람</strong> 요청</li>
-    <li>오류가 있는 정보의 <strong>정정</strong> 요청</li>
-    <li>개인정보 및 계정의 <strong>삭제(탈퇴)</strong> 요청</li>
-    <li>개인정보 처리의 <strong>정지</strong> 요청</li>
-  </ul>
-  <p>앱 내 계정 설정에서 직접 탈퇴하거나, <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a>으로 요청할 수 있습니다. 본인 확인 후 지체 없이 처리하며, 처리 결과를 회신드립니다.</p>
-
-  <h2 id="s5"><span class="n">5.</span>만 14세 미만 아동의 이용</h2>
-  <p>서비스는 <strong>만 14세 이상</strong>인 이용자를 대상으로 합니다. 만 14세 미만 아동의 개인정보는 수집하지 않는 것을 원칙으로 하며, 해당 사실이 확인되면 지체 없이 파기합니다. 보호자가 아동의 정보가 수집된 사실을 알게 된 경우 <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a>으로 알려 주시면 즉시 조치하겠습니다.</p>
-
-  <h2 id="s6"><span class="n">6.</span>개인정보의 안전성 확보 조치</h2>
-  <ul>
-    <li>비밀번호는 복호화할 수 없는 방식으로 암호화하여 저장합니다.</li>
-    <li>통신 구간은 HTTPS로 암호화하여 전송합니다.</li>
-    <li>개인정보에 접근할 수 있는 인원과 권한을 최소한으로 제한합니다.</li>
-    <li>광고 식별자는 이용자가 기기 설정에서 언제든지 재설정하거나 맞춤 광고를 끌 수 있습니다.</li>
+    <li>이용자가 허용한 경우에만 체중·체지방률·제지방량을 <strong>읽기만</strong> 하며, 건강 앱에 쓰지 않습니다.</li>
+    <li>가져온 값은 휴대폰 안의 인바디 기록에 저장되고, 이용자가 AI 분석을 직접 누를 때만 분석을 위해 보낸 뒤 폐기합니다.</li>
+    <li>건강 데이터는 <strong>광고·마케팅·판매에 절대 사용하지 않으며</strong> 광고 회사에 제공하지 않습니다.</li>
+    <li>설정 → 건강 → 데이터 접근 및 기기 → 핏밀에서 언제든 끌 수 있습니다.</li>
   </ul>
 
-  <h2 id="s7"><span class="n">7.</span>방침의 변경</h2>
-  <p>이 개인정보처리방침은 법령·서비스 변경에 따라 개정될 수 있습니다. 중요한 내용이 변경되는 경우 앱 공지사항 또는 이 페이지를 통해 시행일 최소 7일 전에 안내하며, 이용자에게 불리한 변경은 30일 전에 알립니다. 변경된 방침은 이 페이지에 게시된 시점부터 효력이 발생합니다.</p>
+  <h2 id="s6"><span class="n">6.</span>보관 기간과 파기, 회원 탈퇴</h2>
+  <ul>
+    <li><strong>회원 탈퇴:</strong> 앱의 <strong>마이 → 회원 탈퇴</strong>에서 바로 할 수 있습니다. 탈퇴하면 계정 정보, 1:1 문의, 친구 추천 코드, 로그인 기록, 커뮤니티 글·댓글·좋아요를 지체 없이 삭제합니다.</li>
+    <li><strong>커뮤니티 글:</strong> 작성자가 지우거나 탈퇴할 때까지 보관하며, 최근 300개 글만 남기고 오래된 글은 자동으로 삭제합니다. 신고 기록은 처리 후 삭제합니다.</li>
+    <li><strong>탈퇴 후에도 남는 것:</strong> 친구 추천 혜택을 반복해서 받는 것을 막기 위해, 추천 혜택을 받은 이메일은 <strong>원래 주소를 알아볼 수 없게 바꾼 값(해시)</strong>으로만 남깁니다.</li>
+    <li><strong>사용 횟수 기록</strong>(기기 번호·계정 번호·IP별): 48시간 뒤 자동 삭제. 친구 추천 부정 방지용 IP 기록은 알아볼 수 없게 바꾼 값으로 30일 보관 후 삭제.</li>
+    <li><strong>인증 코드·재설정 코드:</strong> 10분 뒤 만료되어 삭제됩니다.</li>
+    <li><strong>보호자 동의 기록:</strong> 동의 철회 또는 탈퇴 때까지 보관 후 삭제. 쓰지 않은 동의 링크는 7일 뒤 삭제.</li>
+    <li><strong>사진:</strong> 분석 직후 폐기하며 서버에 저장하지 않습니다.</li>
+    <li><strong>법령에 따른 보관:</strong> 결제 기록 등은 전자상거래법이 정한 기간 동안 각 스토어가 보관합니다.</li>
+  </ul>
 
-  <h2 id="s8"><span class="n">8.</span>문의처</h2>
+  <h2 id="s7"><span class="n">7.</span>만 14세 미만 이용자</h2>
+  <p>만 14세 미만 이용자는 개인정보 보호법에 따라 <strong>법정대리인(보호자)의 동의</strong>를 받아 이용할 수 있습니다.</p>
+  <ul>
+    <li>가입할 때 보호자 이메일을 입력하면 동의 안내 메일이 발송되고, 보호자가 링크에서 내용을 확인한 뒤 동의합니다.</li>
+    <li>동의 전에는 AI 분석과 광고가 꺼지며, 정보가 휴대폰 밖으로 나가지 않는 기능만 쓸 수 있습니다.</li>
+    <li>만 14세 미만 이용자에게는 아동 대상으로 표시하도록 광고를 설정합니다.</li>
+    <li>보호자는 <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a>으로 동의 철회, 열람, 삭제를 요청할 수 있습니다.</li>
+  </ul>
+
+  <h2 id="s8"><span class="n">8.</span>이용자의 권리</h2>
+  <ul>
+    <li>개인정보의 열람, 정정, 삭제(탈퇴), 처리 정지를 언제든 요청할 수 있습니다.</li>
+    <li>카메라·사진·알림·건강 권한은 휴대폰 설정에서 끌 수 있고, 광고 식별자는 기기 설정에서 재설정할 수 있습니다.</li>
+    <li>구독은 App Store 또는 Google Play 설정에서 해지할 수 있습니다.</li>
+  </ul>
+
+  <h2 id="s9"><span class="n">9.</span>안전성 확보 조치</h2>
+  <ul>
+    <li>비밀번호는 되돌릴 수 없는 방식으로 암호화해 저장합니다.</li>
+    <li>모든 통신은 HTTPS로 암호화합니다.</li>
+    <li>로그인 시도 횟수를 제한하고, 관리자 기능은 인증된 운영자 계정만 쓸 수 있습니다.</li>
+  </ul>
+
+  <h2 id="s10"><span class="n">10.</span>방침의 변경과 문의처</h2>
+  <p>이 방침이 바뀌면 시행 7일 전(이용자에게 불리한 변경은 30일 전) 앱 또는 이 페이지에 알립니다.</p>
   <div class="card soft">
-    <p style="margin:0"><strong>서비스명</strong> · 핏밀(Fitmeal)<br>
-    <strong>개인정보 관련 문의</strong> · <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a><br>
-    <strong>시행일</strong> · 2026년 12월 12일</p>
+    <p style="margin:0"><strong>개인정보 보호책임자</strong> · 핏밀 운영자 김하준<br>
+    <strong>문의</strong> · <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a><br>
+    <strong>개인정보 침해 신고</strong> · 개인정보침해신고센터 국번 없이 118 (privacy.kisa.or.kr)</p>
   </div>
 
   <footer>
