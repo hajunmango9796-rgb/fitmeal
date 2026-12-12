@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>핏밀 Fitmeal — 먹은 것도, 든 것도 한 화면에</title>
-<meta name="description" content="핏밀은 식단, 학교 급식, 운동 기록을 한 화면에 모으는 앱입니다. 성인은 음식 사진 한 장으로 탄단지를 채우고, 학생은 나이스 급식을 누르면 칼로리까지 담깁니다. 학생부터 직장인·운동하는 사람까지. iOS·Android 출시 준비 중.">
+<title>핏밀 Fitmeal — 사진 한 장으로 식단, 세트마다 운동</title>
+<meta name="description" content="음식 사진 한 장으로 탄단지를 채우고 운동은 세트마다 남기는 성인 식단·운동 앱. 목표 탄단지, 인바디, 프로 선수 루틴까지 한 화면에. 학생이라면 학교 급식도 자동 연동됩니다. iOS·Android 출시 준비 중.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="핏밀 Fitmeal">
-<meta property="og:title" content="핏밀 Fitmeal — 먹은 것도, 든 것도 한 화면에">
-<meta property="og:description" content="성인은 음식 사진 한 장으로 탄단지를, 학생은 나이스 급식 한 번에. 식단·급식·운동을 한 화면에 모은 핏밀. 출시 준비 중.">
+<meta property="og:title" content="핏밀 Fitmeal — 사진 한 장으로 식단, 세트마다 운동">
+<meta property="og:description" content="성인을 위한 식단·운동 앱. 음식 사진 한 장으로 탄단지를, 운동은 세트마다. 프로 선수 루틴과 인바디까지 한 화면에. 학생이라면 급식도 자동 연동.">
 <meta property="og:image" content="https://fitmealkr.com/assets/icon-512.png">
-<meta property="og:url" content="https://fitmealkr.com/">
+<meta property="og:url" content="https://fitmealkr.com">
 <meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://fitmealkr.com/">
+<link rel="canonical" href="https://fitmealkr.com">
 <link rel="icon" href="assets/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -141,6 +141,7 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 
 /* ── feature sections ── */
 .sec{padding:116px 0}
+.sec.tight{padding:clamp(72px,8vw,96px) 0}
 .sec.gray{background:var(--gray)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(40px,7vw,100px);align-items:center}
 .split.rev>.copy{order:2}
@@ -172,6 +173,7 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 }
 @media(max-width:800px){
   .sec{padding:70px 0}
+  .sec.tight{padding:58px 0}
   .split{grid-template-columns:1fr;gap:38px}
   .split.rev>.copy{order:0}
   .copy{max-width:34em;margin-left:auto;margin-right:auto}
@@ -302,7 +304,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#screens">화면</a>
       <a href="#diet">식단</a>
-      <a href="#lunch">급식</a>
+      <a href="#workout">운동</a>
       <a href="#pro">PRO</a>
       <a href="#download">다운로드</a>
       <a href="terms.html">약관</a>
@@ -315,8 +317,8 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
   <section class="hero">
     <div class="wrap narrow">
       <h1 class="ln" style="--d:.05s"><span>핏밀</span></h1>
-      <p class="tag ln" style="--d:.16s"><span>먹은 것도, 든 것도</span><span>한 화면에.</span></p>
-      <p class="lead reveal" style="--d:.26s">음식 사진 한 장으로 탄단지를 채우고, 운동은 세트마다 남깁니다.<br class="br-d"> 학생 급식부터 직장인 식단·다이어트까지, 식단 앱과 운동 앱을 오가던 일을 없앴습니다.</p>
+      <p class="tag ln" style="--d:.16s"><span>사진 한 장으로 식단,</span><span>세트마다 운동.</span></p>
+      <p class="lead reveal" style="--d:.26s">음식 사진 한 장으로 오늘의 탄단지를 채우고, 운동은 세트마다 남깁니다.<br class="br-d"> 목표까지 남은 칼로리와 단백질, 프로 선수 루틴까지 한 화면에. 학생이라면 학교 급식도 자동으로 붙습니다.</p>
       <div class="hero-cta reveal" style="--d:.34s">
         <button class="pill black" type="button" data-store="appstore">
           <svg width="15" height="17" viewBox="0 0 15 17" fill="currentColor" aria-hidden="true"><path d="M12.4 9c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7C4.3 4.3 3 5 2.3 6.1c-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6c1 0 1.7-1 2.4-2 .5-.7.7-1.1 1-1.9-2.5-1-2.7-3.2-1.7-3.2Z"/><path d="M10.3 3.2c.5-.6.9-1.5.8-2.4-.8 0-1.8.5-2.4 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.5 2.4-1.2Z"/></svg>
@@ -330,7 +332,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
       <p class="hero-note reveal" style="--d:.42s">iOS · Android 출시 준비 중 &nbsp;·&nbsp; <a href="demo.html" style="color:var(--green-t);font-weight:600;text-decoration:underline;text-underline-offset:2px">웹 시제품</a>으로 먼저 써보세요</p>
       <div class="hero-shot reveal" style="--d:.22s">
         <div class="par" data-par="16">
-          <img class="scale" src="assets/screen-workout.webp" width="900" height="1941" alt="핏밀 운동 화면 — 가슴·삼두, 벤치프레스 세트별 무게와 횟수, 지난 기록, 휴식 타이머" fetchpriority="high">
+          <img class="scale" src="assets/screen-diet.webp" width="900" height="1941" alt="핏밀 오늘 화면 — 섭취 1,240kcal와 목표 2,100kcal, 탄수화물·단백질·지방, 끼니별 식단 기록" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -338,14 +340,14 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
 
   <section class="gallery" id="screens">
     <div class="gal-head wrap reveal">
-      <h2 class="ln"><span>네 화면이면 충분합니다.</span></h2>
-      <p>운동, 식단, 급식, 영상. 학생은 급식 한 번, 성인은 사진 한 장. 하루에 실제로 쓰는 화면만 남겼습니다.</p>
+      <h2 class="ln"><span>매일 쓰는 네 화면.</span></h2>
+      <p>성인은 사진 한 장, 학생은 급식 한 번. 식단·운동·선수 루틴·급식 중 하루에 실제로 쓰는 화면만 남겼습니다.</p>
     </div>
     <div class="rail">
-      <figure class="card reveal" style="--d:.02s"><img decoding="async" src="assets/promo-workout.webp" width="720" height="1564" alt="운동 기록 — 세트마다 기록하면 오늘 뭐 들었는지 바로" loading="lazy"></figure>
-      <figure class="card reveal" style="--d:.1s"><img decoding="async" src="assets/promo-diet.webp" width="720" height="1564" alt="식단 — 먹은 만큼 바로, 계산은 앱이 알아서" loading="lazy"></figure>
-      <figure class="card reveal" style="--d:.18s"><img decoding="async" src="assets/promo-lunch.webp" width="720" height="1564" alt="학교 급식 — 우리 학교 급식, 칼로리까지 한 번에" loading="lazy"></figure>
-      <figure class="card reveal" style="--d:.26s"><img decoding="async" src="assets/promo-video.webp" width="720" height="1564" alt="운동 영상 — 찾지 말고 바로 보고 따라하기" loading="lazy"></figure>
+      <figure class="card reveal" style="--d:.02s"><img decoding="async" src="assets/promo-diet.webp" width="720" height="1564" alt="식단 — 먹은 만큼 바로, 계산은 앱이 알아서" loading="lazy"></figure>
+      <figure class="card reveal" style="--d:.1s"><img decoding="async" src="assets/promo-workout.webp" width="720" height="1564" alt="운동 기록 — 세트마다 기록하면 오늘 뭐 들었는지 바로" loading="lazy"></figure>
+      <figure class="card reveal" style="--d:.18s"><img decoding="async" src="assets/promo-video.webp" width="720" height="1564" alt="운동 영상 — 찾지 말고 바로 보고 따라하기" loading="lazy"></figure>
+      <figure class="card reveal" style="--d:.26s"><img decoding="async" src="assets/promo-lunch.webp" width="720" height="1564" alt="학교 급식 — 학생이라면 우리 학교 급식, 칼로리까지 한 번에" loading="lazy"></figure>
     </div>
     <p class="gal-note reveal" style="--d:.1s">화면은 앱 소개를 위한 예시이며, 표시되는 값은 사용 환경에 따라 달라집니다.</p>
   </section>
@@ -371,17 +373,36 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
     </div>
   </section>
 
-  <section class="sec gray" id="lunch">
+  <section class="sec gray" id="workout">
     <div class="wrap split rev">
       <div class="copy">
-        <p class="kicker reveal">학생 · 학교 급식</p>
-        <h2 class="ln reveal" style="--d:.06s"><span>점심은 누르면</span><span>끝납니다.</span></h2>
-        <p class="body reveal" style="--d:.16s">학생 계정이면 교육청 나이스에서 오늘 급식을 불러와 메뉴와 칼로리, 단백질, 알레르기 유발 식품까지 한 화면에 보여줍니다. <b>‘오늘 점심에 넣기’</b>를 누르면 그대로 식단에 담깁니다.</p>
+        <p class="kicker reveal">운동 기록 · PRO 선수 루틴</p>
+        <h2 class="ln reveal" style="--d:.06s"><span>세트마다 남기면</span><span>오늘 뭘 들었는지 보입니다.</span></h2>
+        <p class="body reveal" style="--d:.16s">지난번에 든 무게와 횟수가 입력칸 옆에 붙고, 세트를 마치면 휴식 타이머가 시작됩니다. 프로 선수가 짠 루틴과 식단은 <b>그대로 따라 하기</b>만 누르면 오늘 운동이 됩니다. 첫날은 무료로 체험해 볼 수 있어요.</p>
+        <ul class="lines reveal" style="--d:.24s">
+          <li><span>지난 기록 그대로</span><b>무게 · 횟수</b></li>
+          <li><span>세트 사이 휴식</span><b>90초 타이머</b></li>
+          <li><span>프로 선수가 짠</span><b>루틴 · 식단</b></li>
+        </ul>
+      </div>
+      <div class="shot reveal" style="--d:.12s">
+        <div class="par" data-par="14">
+          <img class="scale" src="assets/screen-workout.webp" width="900" height="1941" alt="핏밀 운동 화면 — 가슴·삼두, 벤치프레스 세트별 무게와 횟수, 지난 기록, 휴식 타이머" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight" id="lunch">
+    <div class="wrap split">
+      <div class="copy">
+        <p class="kicker reveal">학생이라면, 급식까지</p>
+        <h2 class="ln reveal" style="--d:.06s"><span>학교를 고르면</span><span>오늘 점심이 담깁니다.</span></h2>
+        <p class="body reveal" style="--d:.16s">학생 계정으로 설정하면 교육청 나이스에서 오늘 급식을 불러와 메뉴·칼로리·단백질·알레르기 표시까지 한 화면에 보여줍니다. <b>성인 계정에서는 급식 메뉴가 보이지 않습니다.</b> 필요한 사람만 켜 두면 됩니다.</p>
         <ul class="lines reveal" style="--d:.24s">
           <li><span>학교 이름만 검색하면</span><b>오늘 급식 자동</b></li>
           <li><span>메뉴판 그대로</span><b>칼로리 · 단백질</b></li>
           <li><span>먹으면 안 되는 재료</span><b>알레르기 표시</b></li>
-          <li><span>기록은 한 번 누르면</span><b>식단에 담기</b></li>
         </ul>
       </div>
       <div class="shot reveal" style="--d:.12s">
@@ -395,7 +416,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
   <section class="dark">
     <div class="wrap">
       <h2 class="ln reveal"><span>매일 쓰는 것만,</span><span>제대로.</span></h2>
-      <p class="sub reveal" style="--d:.12s">학생에게는 급식, 성인에게는 식단. 기능을 늘리는 대신 하루에 반복하는 일을 줄였습니다.</p>
+      <p class="sub reveal" style="--d:.12s">성인에게는 식단과 운동, 학생에게는 급식. 기능을 늘리는 대신 하루에 반복하는 일을 줄였습니다.</p>
       <div class="caps">
         <div class="reveal" style="--d:.04s">
           <p class="label">식단</p>
@@ -408,14 +429,14 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
           <p>지난번에 든 무게와 횟수가 입력칸 옆에 붙습니다. 세트를 마치면 휴식 타이머가 시작되고, 오늘 운동 시간과 총 용적이 위에 요약됩니다.</p>
         </div>
         <div class="reveal" style="--d:.2s">
-          <p class="label">급식</p>
-          <h3>학생이라면 나이스</h3>
-          <p>학생 계정이면 학교를 고르는 것만으로 오늘의 급식이 메뉴·칼로리·알레르기까지 뜹니다. 다음 급식과 시간표도 함께 보입니다.</p>
+          <p class="label">PRO 선수 루틴</p>
+          <h3>그대로 따라하기</h3>
+          <p>프로 선수가 짠 루틴과 식단을 그대로 시작합니다. 첫날은 무료로 써 보고, 계속하려면 PRO로 열어요.</p>
         </div>
         <div class="reveal" style="--d:.28s">
-          <p class="label">영상 · 루틴</p>
-          <h3>바로 따라하기</h3>
-          <p>부위별 인기 운동 영상과 프로 선수 루틴을 한 탭에 모았습니다. 선수 콘텐트는 선수와 합의한 뒤에만 공개됩니다.</p>
+          <p class="label">학생이라면</p>
+          <h3>급식까지 자동</h3>
+          <p>학생 계정이면 학교를 고르는 것만으로 오늘의 급식이 메뉴·칼로리·알레르기까지 뜹니다. 성인 계정에는 보이지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -433,7 +454,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
 
       <div class="pro-price reveal" style="--d:.26s">
         <p class="big">월 6,900<small>원부터</small></p>
-        <p class="sub">첫 6개월 특가 · 이후 월 11,900원 &nbsp;|&nbsp; 1년 구독 <b>72,000원</b></p>
+        <p class="sub">첫 6개월 6,900원 · 이후 월 11,900원 &nbsp;|&nbsp; 1년 구독 <b>72,000원</b></p>
       </div>
 
       <div class="pro-grid">
@@ -444,19 +465,22 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
         <article class="pro-card reveal" style="--d:.08s">
           <h3>AI 무제한</h3>
           <p>사진 칼로리 분석, AI 코치, AI 4주 트레이닝까지.</p>
-          <span class="only">무료는 하루 10회</span>
+          <span class="only">가입 후 3일은 무제한, 이후 하루 3회</span>
         </article>
         <article class="pro-card reveal" style="--d:.12s">
           <h3>선수 루틴 전체</h3>
           <p>프로 선수의 실제 루틴과 식단을 그대로 열람하고 따라 합니다.</p>
+          <span class="only">첫날은 무료로 체험</span>
         </article>
         <article class="pro-card wide reveal" style="--d:.16s">
           <h3>인바디 · 오운완</h3>
           <p>인바디 사진을 자동으로 입력하고, 30일 오운완 달력으로 남깁니다.</p>
+          <span class="only">워터마크 없는 인증샷은 PRO</span>
         </article>
         <article class="pro-card wide reveal" style="--d:.2s">
           <h3>기간별 심층 분석</h3>
-          <p>영양과 운동을 기간으로 나눠 깊게 들여다봅니다.</p>
+          <p>7일·30일 영양과 운동을 기간으로 나눠 깊게 들여다봅니다.</p>
+          <span class="only">일간 요약은 무료</span>
         </article>
       </div>
 
@@ -464,23 +488,23 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
         <article class="plan-card reveal" style="--d:.02s">
           <p class="pl-term">1개월</p>
           <p class="pl-price">6,900<small>원 / 월</small></p>
-          <p class="pl-sub">첫 6개월 특가<br>이후 월 11,900원</p>
+          <p class="pl-sub">첫 6개월 이 가격<br>이후 월 11,900원</p>
         </article>
         <article class="plan-card reveal" style="--d:.08s">
           <p class="pl-term">3개월</p>
           <p class="pl-price">19,500<small>원</small></p>
-          <p class="pl-sub">월 6,500원 꼴</p>
+          <p class="pl-sub">월 6,500원<br>45% 할인</p>
         </article>
         <article class="plan-card reveal" style="--d:.14s">
           <p class="pl-term">6개월</p>
           <p class="pl-price">37,200<small>원</small></p>
-          <p class="pl-sub">월 6,200원 꼴</p>
+          <p class="pl-sub">월 6,200원<br>48% 할인</p>
         </article>
         <article class="plan-card best reveal" style="--d:.2s">
           <span class="pl-badge">추천</span>
           <p class="pl-term">1년</p>
           <p class="pl-price">72,000<small>원</small></p>
-          <p class="pl-sub">월 6,000원 꼴<br>50% 할인</p>
+          <p class="pl-sub">월 6,000원<br>50% 할인</p>
         </article>
       </div>
 
@@ -491,13 +515,13 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
   <section class="dl" id="download">
     <div class="wrap narrow">
       <img class="dl-icon reveal" src="assets/icon-512.png" width="74" height="74" alt="핏밀 앱 아이콘">
-      <h2 class="ln reveal" style="--d:.06s"><span>출시하면, 가장 먼저.</span></h2>
+      <h2 class="ln reveal" style="--d:.06s"><span>매일 쓰는 식단·운동,</span><span>출시하면 가장 먼저.</span></h2>
       <p class="reveal" style="--d:.1s">핏밀은 지금 iOS·Android 스토어 등록을 준비하고 있습니다. 이메일을 남겨주시면 출시되는 날 바로 알려드릴게요.</p>
       <div class="hero-cta reveal" style="--d:.18s">
         <button class="pill white" type="button" data-store="appstore">App Store 알림 받기</button>
         <button class="pill outline" type="button" data-store="googleplay">Google Play 알림 받기</button>
       </div>
-      <p class="mail reveal" style="--d:.24s">문의 · 제휴 <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a></p>
+      <p class="mail reveal" style="--d:.24s">문의 · 제휴 <a href="mailto:fitmeal.help@gmail.com">fitmeal.help@gmail.com</a> &nbsp;·&nbsp; <a href="demo.html">웹 시제품 먼저 써보기</a></p>
     </div>
   </section>
 </main>
@@ -508,6 +532,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
     <div class="links">
       <a href="#screens">화면</a>
       <a href="#diet">식단</a>
+      <a href="#workout">운동</a>
       <a href="#lunch">급식</a>
       <a href="#pro">PRO</a>
       <a href="#download">다운로드</a>
