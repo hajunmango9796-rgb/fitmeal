@@ -53,10 +53,11 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto}
 .nav-links a{font-size:12.5px;font-weight:500;color:var(--ink2);opacity:.9;transition:opacity .25s var(--ease)}
 .nav-links a:hover{opacity:.5}
-.nav-cta{font-size:12.5px;font-weight:600;color:#fff;background:var(--ink);border-radius:980px;padding:6px 14px;
-  transition:transform .3s var(--ease),background .25s var(--ease)}
-.nav-cta:hover{background:#000;transform:translateY(-1px)}
-@media(max-width:760px){.nav-links{display:none}.nav-in{gap:0}.nav-cta{margin-left:auto}}
+.nav-cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--green-t);border-radius:980px;padding:7px 15px;
+  letter-spacing:-.01em;box-shadow:0 7px 16px -9px rgba(0,135,90,.9);
+  transition:transform .3s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease)}
+.nav-cta:hover{background:#00744D;transform:translateY(-1px);box-shadow:0 9px 20px -9px rgba(0,135,90,1)}
+@media(max-width:760px){.nav-links{display:none}.nav-in{gap:0}.nav-cta{margin-left:auto;font-size:13px;padding:8px 16px}}
 
 /* ── buttons ── */
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;font:inherit;
@@ -64,6 +65,9 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
   transition:transform .35s var(--ease),background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
 .pill:hover{transform:translateY(-1px) scale(1.015)}
 .pill:active{transform:scale(.985)}
+.pill.green{background:var(--green-t);color:#fff;box-shadow:0 12px 28px -14px rgba(0,135,90,.85)}
+.pill.green:hover{background:#00744D;box-shadow:0 14px 30px -13px rgba(0,135,90,.9)}
+.pill.xl{padding:15px 30px;font-size:16.5px;font-weight:700;letter-spacing:-.025em}
 .pill.black{background:var(--ink);color:#fff}
 .pill.black:hover{background:#000}
 .pill.line{background:transparent;color:var(--ink);border:1px solid #D2D2D7}
@@ -93,11 +97,18 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 }
 
 /* ── hero ── */
-.hero{padding:74px 0 0;text-align:center}
+.hero{padding:64px 0 0;text-align:center}
+.early{display:inline-flex;align-items:center;gap:7px;margin-bottom:22px;padding:7px 15px 7px 12px;
+  font-size:12.5px;font-weight:600;color:var(--green-t);letter-spacing:-.01em;
+  background:rgba(0,196,113,.09);border:1px solid rgba(0,196,113,.26);border-radius:980px;
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .3s var(--ease)}
+.early:hover{background:rgba(0,196,113,.15);border-color:rgba(0,196,113,.44);transform:translateY(-1px)}
+.early .ar{font-size:15px;line-height:1;font-weight:500;margin-top:-1px}
 .hero h1{font-size:clamp(42px,5.6vw,64px);letter-spacing:-.055em}
 .hero .tag{margin-top:12px;font-size:clamp(23px,3.05vw,38px);letter-spacing:-.05em;line-height:1.2}
 .hero .lead{margin:22px auto 0;font-size:clamp(15.5px,1.32vw,18px);line-height:1.64;color:var(--sub)}
-.hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
+.hero-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .hero-note{margin-top:16px;font-size:13px;color:var(--mut)}
 .hero-shot{position:relative;z-index:2;width:clamp(292px,33vw,420px);margin:58px auto -78px}
 .par{will-change:transform}
@@ -106,9 +117,13 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 @media(max-width:900px) and (min-width:761px){.hero-shot{width:min(48vw,392px)}}
 @media(max-width:760px){
   .br-d{display:none}
-  .hero-cta{gap:10px}
+  .hero-cta{flex-direction:column;gap:10px}
   .hero-cta .pill{width:100%;max-width:330px}
-  .hero{padding:46px 0 0}
+  .hero-sub{width:100%;max-width:330px;gap:8px;flex-wrap:nowrap}
+  .hero-sub .pill{flex:1 1 0;width:auto;max-width:none;padding:11px 8px;font-size:12.5px;gap:6px}
+  .pill.xl{padding:15px 22px;font-size:16px}
+  .early{margin-bottom:18px;font-size:12px;padding:6px 13px 6px 11px}
+  .hero{padding:34px 0 0}
   .hero .tag{font-size:25px}
   .hero .lead{font-size:15.5px}
   .hero-shot{margin:40px auto -52px;width:70vw;max-width:280px}
@@ -309,30 +324,34 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
       <a href="#workout">운동</a>
       <a href="#pro">PRO</a>
       <a href="#download">다운로드</a>
-      <a href="signup.html">미리 회원가입</a>
+      <a href="demo.html">웹에서 체험</a>
       <a href="terms.html">약관</a>
     </nav>
-    <a class="nav-cta" href="demo.html">웹에서 체험</a>
+    <a class="nav-cta" href="signup.html">미리 회원가입</a>
   </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap narrow">
+      <a class="early reveal" href="signup.html" style="--d:0s"><span aria-hidden="true">🎉</span> 출시 전 사전 회원가입 오픈 <span class="ar" aria-hidden="true">›</span></a>
       <h1 class="ln" style="--d:.05s"><span>핏밀</span></h1>
       <p class="tag ln" style="--d:.16s"><span>사진 한 장으로 식단,</span><span>세트마다 운동.</span></p>
       <p class="lead reveal" style="--d:.26s">음식 사진 한 장으로 오늘의 탄단지를 채우고, 운동은 세트마다 남깁니다.<br class="br-d"> 목표까지 남은 칼로리와 단백질, 프로 선수 루틴까지 한 화면에. 학생이라면 학교 급식도 자동으로 붙습니다.</p>
       <div class="hero-cta reveal" style="--d:.34s">
-        <button class="pill black" type="button" data-store="appstore">
-          <svg width="15" height="17" viewBox="0 0 15 17" fill="currentColor" aria-hidden="true"><path d="M12.4 9c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7C4.3 4.3 3 5 2.3 6.1c-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6c1 0 1.7-1 2.4-2 .5-.7.7-1.1 1-1.9-2.5-1-2.7-3.2-1.7-3.2Z"/><path d="M10.3 3.2c.5-.6.9-1.5.8-2.4-.8 0-1.8.5-2.4 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.5 2.4-1.2Z"/></svg>
-          App Store에서 다운로드
-        </button>
-        <button class="pill line" type="button" data-store="googleplay">
-          <svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M1.2.9c-.2.2-.3.5-.3.9v12.4c0 .4.1.7.3.9l.1.1 7-7v-.2l-7-7-.1.1Z"/><path d="M10.6 10.8 8.3 8.5v-.2l2.3-2.3 2.7 1.6c.8.4.8 1.2 0 1.6l-2.7 1.6Z"/><path d="M1.2 15.1c.3.1.6 0 1-.2l8.4-4.8-2.3-2.3-7 7.3Z"/><path d="M1.2.9c.4-.2.7-.3 1-.2l8.4 4.8-2.3 2.3-7-7.3Z"/></svg>
-          Google Play에서 다운로드
-        </button>
+        <a class="pill green xl" href="signup.html">지금 미리 회원가입하기</a>
+        <div class="hero-sub">
+          <button class="pill line" type="button" data-store="appstore">
+            <svg width="15" height="17" viewBox="0 0 15 17" fill="currentColor" aria-hidden="true"><path d="M12.4 9c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7C4.3 4.3 3 5 2.3 6.1c-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.5.6c1 0 1.7-1 2.4-2 .5-.7.7-1.1 1-1.9-2.5-1-2.7-3.2-1.7-3.2Z"/><path d="M10.3 3.2c.5-.6.9-1.5.8-2.4-.8 0-1.8.5-2.4 1.2-.5.6-1 1.5-.8 2.4.9.1 1.8-.5 2.4-1.2Z"/></svg>
+            App Store
+          </button>
+          <button class="pill line" type="button" data-store="googleplay">
+            <svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M1.2.9c-.2.2-.3.5-.3.9v12.4c0 .4.1.7.3.9l.1.1 7-7v-.2l-7-7-.1.1Z"/><path d="M10.6 10.8 8.3 8.5v-.2l2.3-2.3 2.7 1.6c.8.4.8 1.2 0 1.6l-2.7 1.6Z"/><path d="M1.2 15.1c.3.1.6 0 1-.2l8.4-4.8-2.3-2.3-7 7.3Z"/><path d="M1.2.9c.4-.2.7-.3 1-.2l8.4 4.8-2.3 2.3-7-7.3Z"/></svg>
+            Google Play
+          </button>
+        </div>
       </div>
-      <p class="hero-note reveal" style="--d:.42s">iOS · Android 출시 준비 중 &nbsp;·&nbsp; <a href="signup.html" style="color:var(--green-t);font-weight:600;text-decoration:underline;text-underline-offset:2px">미리 회원가입</a> &nbsp;·&nbsp; <a href="demo.html" style="color:var(--green-t);font-weight:600;text-decoration:underline;text-underline-offset:2px">웹 시제품</a>으로 먼저 써보세요</p>
+      <p class="hero-note reveal" style="--d:.42s">iOS · Android 출시 준비 중 &nbsp;·&nbsp; 사전 가입자에게 출시 당일 가장 먼저 알려드립니다</p>
       <div class="hero-shot reveal" style="--d:.22s">
         <div class="par" data-par="16">
           <img class="scale" src="assets/screen-diet.webp" width="900" height="1941" alt="핏밀 오늘 화면 — 섭취 1,240kcal와 목표 2,100kcal, 탄수화물·단백질·지방, 끼니별 식단 기록" fetchpriority="high">
