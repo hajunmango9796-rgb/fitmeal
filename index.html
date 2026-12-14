@@ -121,7 +121,8 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 .cta-row .pill{width:100%}
 .hero-perk{margin-top:14px;font-size:clamp(13.5px,1.15vw,15px);font-weight:600;color:var(--ink2);letter-spacing:-.02em}
 .hero-perk b{font-weight:800;color:var(--green-t)}
-.hero-perk .dot{color:#C7C7CC;margin:0 6px}
+.hero-perk .sep{color:#C7C7CC;margin:0 7px}
+.hero-perk .pk-sub{color:var(--sub)}
 .hero-note{margin-top:8px;font-size:13px;color:var(--mut)}
 .hero-shot{position:relative;z-index:2;width:clamp(292px,33vw,420px);margin:58px auto -78px}
 .par{will-change:transform}
@@ -140,7 +141,8 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
   .hero .tag{font-size:25px}
   .hero .lead{font-size:15.5px}
   .hero-perk{font-size:13px;margin-top:12px}
-  .hero-perk .dot{display:none}
+  .hero-perk .sep{display:none}
+  .hero-perk .pk-sub{display:block;margin-top:2px;font-size:12.5px}
   .hero-shot{margin:40px auto -52px;width:70vw;max-width:280px}
 }
 
@@ -373,7 +375,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
           </button>
         </div>
       </div>
-      <p class="hero-perk reveal" style="--d:.4s"><b>출시 후 PRO 6개월 무료</b><span class="dot">·</span>지금 계정만 만들어 두면 됩니다</p>
+      <p class="hero-perk reveal" style="--d:.4s"><b>출시 후 PRO 6개월 무료</b><span class="sep">·</span><span class="pk-sub">지금 계정만 만들어 두면 됩니다</span></p>
       <p class="hero-note reveal" style="--d:.44s">iOS · Android 출시 준비 중 &nbsp;·&nbsp; 사전 가입자에게 출시 당일 가장 먼저 알려드립니다</p>
       <div class="hero-shot reveal" style="--d:.22s">
         <div class="par" data-par="16">
