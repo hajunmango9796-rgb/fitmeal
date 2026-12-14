@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>핏밀 Fitmeal — 사진 한 장으로 식단, 세트마다 운동</title>
-<meta name="description" content="음식 사진 한 장으로 탄단지를 채우고 운동은 세트마다 남기는 성인 식단·운동 앱. 목표 탄단지, 인바디, 프로 선수 루틴까지 한 화면에. 학생이라면 학교 급식도 자동 연동됩니다. iOS·Android 출시 준비 중.">
+<meta name="description" content="음식 사진 한 장으로 탄단지를 채우고 운동은 세트마다 남기는 성인 식단·운동 앱. 지금 미리 회원가입하면 출시 후 PRO 6개월 무료. 프로 선수 루틴과 인바디까지 한 화면에, 학생이라면 학교 급식도 자동 연동. iOS·Android 출시 준비 중.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="핏밀 Fitmeal">
 <meta property="og:title" content="핏밀 Fitmeal — 사진 한 장으로 식단, 세트마다 운동">
-<meta property="og:description" content="성인을 위한 식단·운동 앱. 음식 사진 한 장으로 탄단지를, 운동은 세트마다. 프로 선수 루틴과 인바디까지 한 화면에. 학생이라면 급식도 자동 연동.">
+<meta property="og:description" content="성인을 위한 식단·운동 앱. 지금 미리 회원가입하면 출시 후 PRO 6개월 무료. 음식 사진 한 장으로 탄단지를, 운동은 세트마다. 프로 선수 루틴과 인바디까지 한 화면에. 학생이라면 급식도 자동 연동.">
 <meta property="og:image" content="https://fitmealkr.com/assets/icon-512.png">
 <meta property="og:url" content="https://fitmealkr.com">
 <meta name="twitter:card" content="summary">
@@ -119,7 +119,10 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 .hero .hero-cta{flex-direction:column;gap:10px}
 .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:452px}
 .cta-row .pill{width:100%}
-.hero-note{margin-top:16px;font-size:13px;color:var(--mut)}
+.hero-perk{margin-top:14px;font-size:clamp(13.5px,1.15vw,15px);font-weight:600;color:var(--ink2);letter-spacing:-.02em}
+.hero-perk b{font-weight:800;color:var(--green-t)}
+.hero-perk .dot{color:#C7C7CC;margin:0 6px}
+.hero-note{margin-top:8px;font-size:13px;color:var(--mut)}
 .hero-shot{position:relative;z-index:2;width:clamp(292px,33vw,420px);margin:58px auto -78px}
 .par{will-change:transform}
 .hero-shot img{width:100%;height:auto;
@@ -136,6 +139,8 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
   .hero{padding:34px 0 0}
   .hero .tag{font-size:25px}
   .hero .lead{font-size:15.5px}
+  .hero-perk{font-size:13px;margin-top:12px}
+  .hero-perk .dot{display:none}
   .hero-shot{margin:40px auto -52px;width:70vw;max-width:280px}
 }
 
@@ -245,6 +250,8 @@ section{scroll-margin-top:calc(var(--nav) + 8px)}
 .pro-price .big small{font-size:.42em;font-weight:600;letter-spacing:-.02em;color:var(--sub);margin-left:3px}
 .pro-price .sub{font-size:clamp(13px,1.2vw,16px);color:var(--sub);font-weight:500}
 .pro-price .sub b{color:var(--ink);font-weight:600}
+.pro-early{margin:20px auto 0;text-align:center;font-size:clamp(13.5px,1.15vw,15px);font-weight:600;color:var(--green-t);letter-spacing:-.02em}
+.pro-early b{font-weight:800}
 
 .pro-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(56px,6.5vw,84px)}
 .pro-card{grid-column:span 2;background:var(--gray);border-radius:24px;padding:32px 30px 30px;
@@ -346,7 +353,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
 <main>
   <section class="hero">
     <div class="wrap narrow">
-      <a class="early reveal" href="signup.html" style="--d:0s"><span aria-hidden="true">🎉</span> 출시 전 사전 회원가입 오픈 <span class="ar" aria-hidden="true">›</span></a>
+      <a class="early reveal" href="signup.html" style="--d:0s"><span aria-hidden="true">🎁</span> 지금 미리 회원가입하면 6개월 무료 <span class="ar" aria-hidden="true">›</span></a>
       <h1 class="ln" style="--d:.05s"><span>핏밀</span></h1>
       <p class="tag ln" style="--d:.16s"><span>사진 한 장으로 식단,</span><span>세트마다 운동.</span></p>
       <p class="lead reveal" style="--d:.26s">음식 사진 한 장으로 오늘의 탄단지를 채우고, 운동은 세트마다 남깁니다.<br class="br-d"> 목표까지 남은 칼로리와 단백질, 프로 선수 루틴까지 한 화면에. 학생이라면 학교 급식도 자동으로 붙습니다.</p>
@@ -366,7 +373,8 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
           </button>
         </div>
       </div>
-      <p class="hero-note reveal" style="--d:.42s">iOS · Android 출시 준비 중 &nbsp;·&nbsp; 사전 가입자에게 출시 당일 가장 먼저 알려드립니다</p>
+      <p class="hero-perk reveal" style="--d:.4s"><b>출시 후 PRO 6개월 무료</b><span class="dot">·</span>지금 계정만 만들어 두면 됩니다</p>
+      <p class="hero-note reveal" style="--d:.44s">iOS · Android 출시 준비 중 &nbsp;·&nbsp; 사전 가입자에게 출시 당일 가장 먼저 알려드립니다</p>
       <div class="hero-shot reveal" style="--d:.22s">
         <div class="par" data-par="16">
           <img class="scale" src="assets/screen-diet.webp" width="900" height="1941" alt="핏밀 오늘 화면 — 섭취 1,240kcal와 목표 2,100kcal, 탄수화물·단백질·지방, 끼니별 식단 기록" fetchpriority="high">
@@ -493,6 +501,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
         <p class="big">월 6,900<small>원부터</small></p>
         <p class="sub">첫 6개월 6,900원 · 이후 월 11,900원 &nbsp;|&nbsp; 1년 구독 <b>72,000원</b></p>
       </div>
+      <p class="pro-early reveal" style="--d:.3s">지금 미리 회원가입해 두면 출시 후 <b>PRO 6개월 무료</b> · 구독 없이 그대로 쓰면 됩니다</p>
 
       <div class="pro-grid">
         <article class="pro-card reveal" style="--d:.04s">
@@ -553,7 +562,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
     <div class="wrap narrow">
       <img class="dl-icon reveal" src="assets/icon-512.png" width="74" height="74" alt="핏밀 앱 아이콘">
       <h2 class="ln reveal" style="--d:.06s"><span>매일 쓰는 식단·운동,</span><span>출시하면 가장 먼저.</span></h2>
-      <p class="reveal" style="--d:.1s">핏밀은 지금 iOS·Android 스토어 등록을 준비하고 있습니다. 미리 회원가입해 두면 출시되는 날 같은 이메일과 비밀번호로 바로 시작할 수 있어요.</p>
+      <p class="reveal" style="--d:.1s">핏밀은 지금 iOS·Android 스토어 등록을 준비하고 있습니다. 미리 회원가입해 두면 출시되는 날 같은 이메일과 비밀번호로 바로 시작할 수 있고, 출시 후 PRO 6개월은 무료로 쓸 수 있어요.</p>
       <div class="hero-cta reveal" style="--d:.18s">
         <a class="pill white" href="signup.html">미리 회원가입하기</a>
         <button class="pill outline" type="button" data-store="appstore">App Store 알림 받기</button>
@@ -588,7 +597,7 @@ dialog[open]{animation:sheetIn .5s var(--ease)}
   <div class="sheet">
     <button class="x" type="button" data-close aria-label="닫기">×</button>
     <h3 id="dlgTitle">아직 스토어에 없어요</h3>
-    <p>핏밀은 지금 App Store와 Google Play 등록을 준비하고 있습니다. 미리 회원가입해 두면 앱이 열리는 날 같은 이메일로 바로 로그인할 수 있어요.</p>
+    <p>핏밀은 지금 App Store와 Google Play 등록을 준비하고 있습니다. 미리 회원가입해 두면 앱이 열리는 날 같은 이메일로 바로 로그인할 수 있고, 출시 후 PRO 6개월 무료 혜택도 함께 받습니다.</p>
     <div class="acts">
       <a class="pill black" href="signup.html">지금 미리 회원가입하기</a>
       <a class="pill line" href="demo.html">웹 시제품 먼저 써보기</a>

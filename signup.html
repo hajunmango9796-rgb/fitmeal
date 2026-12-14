@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>미리 회원가입 · 핏밀</title>
-<meta name="description" content="핏밀(Fitmeal) 출시 전 미리 회원가입 — 이메일 인증 한 번으로 계정을 만들어 두면 앱이 열리는 날 같은 이메일과 비밀번호로 바로 로그인할 수 있어요.">
+<meta name="description" content="지금 미리 회원가입해 두면 출시 후 PRO 6개월 무료. 이메일 인증 한 번으로 계정을 만들어 두면 앱이 열리는 날 같은 이메일과 비밀번호로 바로 로그인할 수 있어요.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="핏밀 Fitmeal">
-<meta property="og:title" content="핏밀 미리 회원가입">
-<meta property="og:description" content="지금 계정을 만들어 두면 앱이 출시되는 날 바로 로그인할 수 있어요.">
+<meta property="og:title" content="핏밀 미리 회원가입 — 출시 후 PRO 6개월 무료">
+<meta property="og:description" content="지금 미리 회원가입해 두면 출시 후 PRO 6개월 무료. 앱이 출시되는 날 바로 로그인할 수 있어요.">
 <meta property="og:image" content="https://fitmealkr.com/assets/icon-512.png">
 <meta property="og:url" content="https://fitmealkr.com/signup.html">
 <meta name="twitter:card" content="summary">
@@ -56,6 +56,15 @@ h1 span{display:block;margin-top:6px;font-size:14px;font-weight:700;letter-spaci
 .lead{margin:14px 0 0;font-size:15px;line-height:1.62;color:var(--sub)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
 .chip{font-size:12px;font-weight:700;color:var(--sub);background:var(--soft);border:1px solid var(--hair);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chip.perk{color:var(--green-d);background:rgba(0,196,113,.1);border-color:rgba(0,196,113,.28)}
+
+.perk-banner{margin:22px 0 0;padding:16px 18px;border-radius:16px;background:var(--green-bg);border:1px solid rgba(0,196,113,.22);
+  display:flex;align-items:flex-start;gap:12px}
+.perk-ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid rgba(0,196,113,.22);
+  display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
+.perk-t{margin:0;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#0A7A4C}
+.perk-t b{font-weight:800}
+.perk-d{margin:4px 0 0;font-size:13px;line-height:1.55;color:#2C6E55}
 
 .card{border:1px solid var(--hair);border-radius:20px;background:#fff;padding:22px 20px;
   box-shadow:0 1px 2px rgba(17,24,39,.03);margin:22px 0 0}
@@ -117,6 +126,9 @@ h1 span{display:block;margin-top:6px;font-size:14px;font-weight:700;letter-spaci
 .done p{margin:10px 0 0;font-size:14.5px;line-height:1.62;color:var(--sub)}
 .done-mail{margin:14px 0 0;font-size:12.5px;color:var(--mut)}
 .done-mail b{color:var(--ink2);font-weight:700;word-break:break-all}
+.done-perk{margin:12px auto 0;padding:9px 14px;display:inline-block;border-radius:999px;background:var(--green-bg);
+  color:#0A7A4C!important;font-size:12.5px!important;font-weight:700;letter-spacing:-.02em}
+.done-perk b{font-weight:800}
 .done-acts{display:grid;gap:8px;margin:22px 0 0}
 .btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:13px;
   font-size:14.5px;font-weight:800;letter-spacing:-.02em;transition:background .18s ease,border-color .18s ease}
@@ -168,11 +180,19 @@ footer p{margin:4px 0;line-height:1.6}
 <main class="wrap">
   <div class="page-head">
     <h1>미리 회원가입<span>출시 전에 계정 만들기</span></h1>
-    <p class="lead">핏밀은 지금 App Store와 Google Play 등록을 준비하고 있어요. 지금 계정을 만들어 두면 앱이 열리는 날 따로 가입하지 않고 바로 시작할 수 있습니다.</p>
+    <p class="lead">핏밀은 지금 App Store와 Google Play 등록을 준비하고 있어요. 지금 계정을 만들어 두면 앱이 열리는 날 따로 가입하지 않고 바로 시작할 수 있고, 출시 후 6개월은 PRO를 무료로 쓸 수 있습니다.</p>
     <div class="meta">
+      <span class="chip perk">PRO 6개월 무료</span>
       <span class="chip">이메일 인증 필요</span>
       <span class="chip">1분이면 끝나요</span>
-      <span class="chip">무료</span>
+    </div>
+  </div>
+
+  <div class="perk-banner" role="note">
+    <span class="perk-ic" aria-hidden="true">🎁</span>
+    <div>
+      <p class="perk-t">지금 미리 회원가입해 두면 PRO 6개월 무료</p>
+      <p class="perk-d">출시 후 6개월 동안 PRO를 구독 결제 없이 스마트폰 앱에서 그대로 쓸 수 있어요. 지금은 계정만 만들어 두시면 됩니다.</p>
     </div>
   </div>
 
@@ -254,6 +274,7 @@ footer p{margin:4px 0;line-height:1.6}
     </div>
     <h2>회원가입이 완료됐어요!</h2>
     <p>앱이 출시되면 방금 만드신 이메일과 비밀번호로 바로 로그인할 수 있어요.</p>
+    <p class="done-perk">출시 후 <b>PRO 6개월 무료</b> 혜택도 이 계정에 함께 담아 두었어요.</p>
     <p class="done-mail">가입한 이메일 <b id="doneEmail">—</b></p>
     <div class="done-acts">
       <a class="btn primary" href="demo.html">웹 시제품 써보기</a>
@@ -264,6 +285,7 @@ footer p{margin:4px 0;line-height:1.6}
   <aside class="why">
     <h3>미리 가입하면</h3>
     <ul>
+      <li>출시 후 PRO 6개월 무료 (구독 결제 없이)</li>
       <li>앱이 출시되면 같은 이메일·비밀번호로 바로 로그인</li>
       <li>출시 전에는 웹 시제품에서 먼저 둘러보기</li>
       <li>친구 추천 코드가 있으면 가입할 때 함께 입력</li>
