@@ -75,7 +75,7 @@ h1 span{display:block;margin-top:6px;font-size:14px;font-weight:700;letter-spaci
 .inp:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,196,113,.14)}
 .inp[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 3px rgba(240,68,82,.1)}
 .inp.code{letter-spacing:.32em;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
-.inp.code::placeholder{letter-spacing:.2em;font-weight:600;font-size:15px}
+.inp.code::placeholder{letter-spacing:.12em;font-weight:600;font-size:15px}
 .mini{flex:0 0 auto;height:48px;min-width:116px;padding:0 13px;border-radius:12px;
   border:1px solid rgba(0,196,113,.38);background:var(--green-bg);color:var(--green-d);
   font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
@@ -183,7 +183,7 @@ footer p{margin:4px 0;line-height:1.6}
         <label class="lb" for="email">이메일</label>
         <div class="row">
           <input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email"
-                 placeholder="name@example.com" spellcheck="false" autocapitalize="off">
+                 placeholder="name@example.com" spellcheck="false" autocapitalize="off" aria-describedby="hintEmail">
           <button class="mini" id="sendCode" type="button">인증번호 받기</button>
         </div>
         <p class="hint" id="hintEmail" aria-live="polite">인증번호를 받을 이메일이에요. 앱 로그인에도 같은 이메일을 씁니다.</p>
@@ -192,7 +192,7 @@ footer p{margin:4px 0;line-height:1.6}
       <div class="field">
         <label class="lb" for="code">이메일 인증번호 6자리</label>
         <input class="inp code" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
-               maxlength="6" placeholder="6자리 숫자" aria-describedby="hintCode">
+               maxlength="6" placeholder="123456" aria-describedby="hintCode">
         <p class="hint" id="hintCode" aria-live="polite">메일로 온 6자리 숫자를 입력해 주세요.</p>
       </div>
 
@@ -503,16 +503,25 @@ footer p{margin:4px 0;line-height:1.6}
   function apiError(res, data){
     var msg = (data && data.message) || '가입을 마치지 못했어요. 잠시 뒤 다시 시도해 주세요.';
     var name = (data && data.code) || '';
+    if (name === 'too_many_attempts') {
+      return showAlert('요청이 너무 많아요. 잠시 뒤 다시 시도하거나 인증번호를 다시 받아 주세요.');
+    }
+    if (res && res.status === 429) {
+      return showAlert('요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.');
+    }
     if (name === 'invalid_email' || name === 'email_taken') return fieldError(email, hintEmail, msg);
     if (name === 'weak_password') return fieldError(pw, hintPw, msg);
     if (name === 'invalid_phone') return fieldError(phone, hintPhone, msg);
-    if (name === 'code_expired' || name === 'code_mismatch' || name === 'invalid_code' || name === 'code_invalid') {
-      return fieldError(code, hintCode, msg);
-    }
+    if (name.indexOf('code') !== -1) return fieldError(code, hintCode, msg);
     if (name === 'invalid_referral' || name === 'self_invite' || name === 'already_claimed' || name === 'referral_invalid') {
       return fieldError(ref, hintRef, msg);
     }
-    if (res && res.status === 429) msg = '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.';
+    /* 서버가 새 오류 코드를 쓸 때를 대비해 안내 문구로 위치를 잡는다 */
+    if (/인증\s*코드|인증번호/.test(msg)) return fieldError(code, hintCode, msg);
+    if (/이메일/.test(msg)) return fieldError(email, hintEmail, msg);
+    if (/비밀번호/.test(msg)) return fieldError(pw, hintPw, msg);
+    if (/휴대폰|전화/.test(msg)) return fieldError(phone, hintPhone, msg);
+    if (/추천/.test(msg)) return fieldError(ref, hintRef, msg);
     showAlert(msg);
   }
 
